@@ -1,5 +1,5 @@
 /*
- * SKILL WHEELS DATA
+ * SKILLS DATA
  * One wheel per director-level skill area. Edit a score (1 to 10), the detail line,
  * or the tools chips here and the page updates. No other file needs to change.
  * hue picks the ring colour (see --hue-* in css/site.css).
