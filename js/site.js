@@ -33,6 +33,17 @@
     });
   }
 
+  /* ---------- open a role when linked to it ---------- */
+  function openRole(id) {
+    var li = document.getElementById(id);
+    var d = li && li.querySelector("details");
+    if (d) d.open = true;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open]"), function (a) {
+    a.addEventListener("click", function () { openRole(a.getAttribute("data-open")); });
+  });
+  if (location.hash.length > 1) openRole(location.hash.slice(1));
+
   /* ---------- skill wheels ---------- */
   var groupsEl = document.getElementById("wheel-groups");
   var data = window.SKILL_WHEELS || [];
@@ -145,6 +156,23 @@
       w.setAttribute("data-done", "true");
     });
   }
+
+  /* ---------- print / PDF: full skill list and every role open ---------- */
+  var pl = el("ol", { class: "skills-print" });
+  data.forEach(function (sk) {
+    var li = el("li");
+    var h = el("p", { class: "sp-head" });
+    var n = el("strong"); n.textContent = sk.name;
+    var sc = el("span"); sc.textContent = " " + sk.score + " / 10";
+    h.appendChild(n); h.appendChild(sc);
+    var d = el("p", { class: "sp-detail" }); d.textContent = sk.detail || "";
+    var t = el("p", { class: "sp-tools" }); t.textContent = (sk.tools || []).join(", ");
+    li.appendChild(h); li.appendChild(d); li.appendChild(t); pl.appendChild(li);
+  });
+  groupsEl.appendChild(pl);
+  window.addEventListener("beforeprint", function () {
+    Array.prototype.forEach.call(document.querySelectorAll(".job details"), function (d) { d.open = true; });
+  });
 
   var y = document.getElementById("year");
   if (y) y.textContent = String(new Date().getFullYear());
