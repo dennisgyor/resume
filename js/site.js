@@ -55,45 +55,75 @@
     return n;
   }
 
+  // One gold scale for every wheel: low ratings read as muted bronze, high ratings as bright warm gold.
+  var GOLD_STOPS = [ // rating 1..10, deep bronze to bright warm gold
+    [94, 65, 34], [104, 71, 36], [116, 78, 38], [128, 86, 40], [142, 95, 44],
+    [176, 116, 49], [204, 141, 54], [227, 166, 62], [253, 191, 74], [255, 212, 108]];
+  function gaugeColor(score) {
+    var c = GOLD_STOPS[Math.max(1, Math.min(10, score)) - 1];
+    return "rgb(" + c.join(" ") + ")";
+  }
+
+  function polar(r, deg) {
+    var a = (deg - 90) * Math.PI / 180;
+    return [60 + r * Math.cos(a), 60 + r * Math.sin(a)];
+  }
+
+  function setWheel(st, v) {
+    // v is the animated value, 0..score
+    var len = Math.max(0, v * 10);
+    st.fill.setAttribute("stroke-dasharray", len.toFixed(2) + " 200");
+    st.fill.style.opacity = len > 0.05 ? "1" : "0";
+    var tip = polar(45, v * 36);
+    st.tip.setAttribute("cx", tip[0].toFixed(2)); st.tip.setAttribute("cy", tip[1].toFixed(2));
+    st.tip.style.opacity = len > 0.05 ? "1" : "0";
+    st.ticks.forEach(function (tk) { tk.el.classList.toggle("on", tk.v <= v + 0.001); });
+    st.num.textContent = String(Math.round(v));
+  }
+
   function buildWheel(skill) {
-    var id = "wm" + (uid++);
     var score = Math.max(1, Math.min(10, Math.round(skill.score)));
+    var color = gaugeColor(score);
     var b = el("button", { type: "button", class: "wheel", "aria-pressed": "false", "data-score": score,
       "aria-label": skill.name + ": " + score + " out of 10" });
+    b.style.setProperty("--g", color);
+    if (score >= 9) b.classList.add("is-top");
     var svg = el("svg", { viewBox: "0 0 120 120", "aria-hidden": "true", focusable: "false" }, true);
-    var defs = el("defs", {}, true);
-    var mask = el("mask", { id: id }, true);
-    var mc = el("circle", { cx: 60, cy: 60, r: 50, fill: "none", stroke: "#fff", "stroke-width": 16,
-      pathLength: 100, "stroke-dasharray": "100 100", "stroke-dashoffset": 100 }, true);
-    // mask content lives in the fill circle's rotated user space, so it needs no rotation of its own
-    mask.appendChild(mc); defs.appendChild(mask); svg.appendChild(defs);
-    var segs = { cx: 60, cy: 60, r: 50, fill: "none", "stroke-width": 10, pathLength: 100,
-      "stroke-dasharray": "8.4 1.6", "stroke-dashoffset": "-0.8", transform: "rotate(-90 60 60)" };
-    var track = el("circle", segs, true); track.setAttribute("class", "track");
-    var fill = el("circle", segs, true); fill.setAttribute("class", "fill"); fill.setAttribute("mask", "url(#" + id + ")");
-    var num = el("text", { x: 60, y: 63, "text-anchor": "middle", "dominant-baseline": "middle", class: "num" }, true);
-    num.textContent = reduce ? String(score) : "0";
-    var den = el("text", { x: 60, y: 89, "text-anchor": "middle", class: "den" }, true);
+    // bezel: a major tick at every whole rating, a minor tick halfway between
+    var ticks = [], gTicks = el("g", { class: "ticks" }, true);
+    for (var i = 1; i <= 20; i++) {
+      var v = i / 2, major = i % 2 === 0;
+      var p1 = polar(57.5, v * 36), p2 = polar(major ? 52 : 54.6, v * 36);
+      var ln = el("line", { x1: p1[0].toFixed(2), y1: p1[1].toFixed(2), x2: p2[0].toFixed(2), y2: p2[1].toFixed(2),
+        class: major ? "tk tk-major" : "tk tk-minor" }, true);
+      gTicks.appendChild(ln); ticks.push({ el: ln, v: v });
+    }
+    var track = el("circle", { cx: 60, cy: 60, r: 45, class: "track" }, true);
+    var fill = el("circle", { cx: 60, cy: 60, r: 45, class: "fill", pathLength: 100,
+      "stroke-dasharray": "0 200", transform: "rotate(-90 60 60)" }, true);
+    var tip = el("circle", { cx: 60, cy: 15, r: 1.6, class: "tip" }, true);
+    var num = el("text", { x: 60, y: 58, "text-anchor": "middle", "dominant-baseline": "middle", class: "num" }, true);
+    var den = el("text", { x: 60, y: 82, "text-anchor": "middle", class: "den" }, true);
     den.textContent = "/ 10";
-    svg.appendChild(track); svg.appendChild(fill); svg.appendChild(num); svg.appendChild(den);
+    svg.appendChild(gTicks); svg.appendChild(track); svg.appendChild(fill); svg.appendChild(tip);
+    svg.appendChild(num); svg.appendChild(den);
     var name = el("span", { class: "wheel-name" });
     name.textContent = skill.name;
     b.appendChild(svg); b.appendChild(name);
-    if (reduce) mc.setAttribute("stroke-dashoffset", 100 - score * 10);
-    b._wheel = { score: score, mask: mc, num: num, skill: skill };
+    b._wheel = { score: score, fill: fill, tip: tip, num: num, ticks: ticks, skill: skill, color: color };
+    setWheel(b._wheel, reduce ? score : 0);
     return b;
   }
 
   function animateWheel(w, delay) {
     if (w._started) return;
     w._started = true;
-    var st = w._wheel, dur = 1200, start = null;
+    var st = w._wheel, dur = 1300, start = null;
     function frame(t) {
       if (start === null) start = t + delay;
       var p = Math.max(0, Math.min(1, (t - start) / dur));
       var e = 1 - Math.pow(1 - p, 3);
-      st.mask.setAttribute("stroke-dashoffset", (100 - st.score * 10 * e).toFixed(2));
-      st.num.textContent = String(Math.round(st.score * e));
+      setWheel(st, st.score * e);
       if (p < 1) requestAnimationFrame(frame);
       else w.setAttribute("data-done", "true");
     }
@@ -108,7 +138,6 @@
   data.forEach(function (s) {
     var li = el("li");
     var w = buildWheel(s);
-    w.style.setProperty("--hue", "var(--hue-" + (s.hue || "amber") + ")");
     w.setAttribute("aria-controls", "wdetail");
     function show() {
       detail.innerHTML = "";
@@ -123,7 +152,7 @@
         s.tools.forEach(function (t) { var c = el("li"); c.textContent = t; ul.appendChild(c); });
         detail.appendChild(ul);
       }
-      detail.style.setProperty("--hue", "var(--hue-" + (s.hue || "amber") + ")");
+      detail.style.setProperty("--hue", w._wheel.color);
     }
     w.addEventListener("pointerenter", show);
     w.addEventListener("focus", show);
@@ -151,8 +180,7 @@
   } else {
     Array.prototype.forEach.call(wheels, function (w) {
       var st = w._wheel;
-      st.mask.setAttribute("stroke-dashoffset", 100 - st.score * 10);
-      st.num.textContent = String(st.score);
+      setWheel(st, st.score);
       w.setAttribute("data-done", "true");
     });
   }
