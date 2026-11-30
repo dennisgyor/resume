@@ -92,76 +92,76 @@
     return b;
   }
 
-  function animateGroup(group) {
-    if (group._done) return;
-    group._done = true;
-    var wheels = group.querySelectorAll(".wheel");
-    Array.prototype.forEach.call(wheels, function (w, i) {
-      var st = w._wheel, dur = 1100, delay = i * 110, start = null;
-      if (reduce) return;
-      function frame(t) {
-        if (start === null) start = t + delay;
-        var p = Math.max(0, Math.min(1, (t - start) / dur));
-        var e = 1 - Math.pow(1 - p, 3);
-        st.mask.setAttribute("stroke-dashoffset", (100 - st.score * 10 * e).toFixed(2));
-        st.num.textContent = String(Math.round(st.score * e));
-        if (p < 1) requestAnimationFrame(frame);
-        else { w.setAttribute("data-done", "true"); }
-      }
-      requestAnimationFrame(frame);
-    });
+  function animateWheel(w, delay) {
+    if (w._started) return;
+    w._started = true;
+    var st = w._wheel, dur = 1200, start = null;
+    function frame(t) {
+      if (start === null) start = t + delay;
+      var p = Math.max(0, Math.min(1, (t - start) / dur));
+      var e = 1 - Math.pow(1 - p, 3);
+      st.mask.setAttribute("stroke-dashoffset", (100 - st.score * 10 * e).toFixed(2));
+      st.num.textContent = String(Math.round(st.score * e));
+      if (p < 1) requestAnimationFrame(frame);
+      else w.setAttribute("data-done", "true");
+    }
+    requestAnimationFrame(frame);
   }
 
-  data.forEach(function (g, gi) {
-    var group = el("article", { class: "wgroup", "aria-labelledby": "wg" + gi });
-    group.style.setProperty("--hue", "var(--hue-" + (g.hue || "amber") + ")");
-    var h = el("h3", { id: "wg" + gi });
-    var hs = el("span"); hs.textContent = g.category;
-    var avg = g.skills.reduce(function (s, k) { return s + k.score; }, 0) / g.skills.length;
-    var sm = el("small"); sm.textContent = "avg " + avg.toFixed(1);
-    h.appendChild(hs); h.appendChild(sm);
-    var list = el("ul", { class: "wheels" });
-    var detail = el("p", { class: "wdetail", "aria-live": "polite" });
-    detail.textContent = "Hover or tap a wheel for details.";
-    g.skills.forEach(function (s) {
-      var li = el("li");
-      var w = buildWheel(s);
-      function show() {
-        detail.innerHTML = "";
-        var st = el("strong"); st.textContent = s.name + ", " + w._wheel.score + "/10. ";
-        detail.appendChild(st);
-        detail.appendChild(document.createTextNode(s.detail || ""));
+  var detail = el("div", { class: "wdetail", id: "wdetail", "aria-live": "polite" });
+  var hint = el("p", { class: "wdetail-hint" });
+  hint.textContent = "Hover, tap or focus a wheel to see where the rating comes from.";
+  detail.appendChild(hint);
+  var list = el("ul", { class: "wheels" });
+  data.forEach(function (s) {
+    var li = el("li");
+    var w = buildWheel(s);
+    w.style.setProperty("--hue", "var(--hue-" + (s.hue || "amber") + ")");
+    w.setAttribute("aria-controls", "wdetail");
+    function show() {
+      detail.innerHTML = "";
+      var h = el("p", { class: "wdetail-title" });
+      var st = el("strong"); st.textContent = s.name;
+      var sc = el("span", { class: "wdetail-score" }); sc.textContent = w._wheel.score + " / 10";
+      h.appendChild(st); h.appendChild(sc);
+      var d = el("p", { class: "wdetail-text" }); d.textContent = s.detail || "";
+      detail.appendChild(h); detail.appendChild(d);
+      if (s.tools && s.tools.length) {
+        var ul = el("ul", { class: "wdetail-tools", "aria-label": "Tools and languages" });
+        s.tools.forEach(function (t) { var c = el("li"); c.textContent = t; ul.appendChild(c); });
+        detail.appendChild(ul);
       }
-      w.addEventListener("pointerenter", show);
-      w.addEventListener("focus", show);
-      w.addEventListener("click", function () {
-        Array.prototype.forEach.call(list.querySelectorAll(".wheel"), function (o) {
-          o.setAttribute("aria-pressed", String(o === w && o.getAttribute("aria-pressed") !== "true"));
-        });
-        show();
+      detail.style.setProperty("--hue", "var(--hue-" + (s.hue || "amber") + ")");
+    }
+    w.addEventListener("pointerenter", show);
+    w.addEventListener("focus", show);
+    w.addEventListener("click", function () {
+      Array.prototype.forEach.call(list.querySelectorAll(".wheel"), function (o) {
+        o.setAttribute("aria-pressed", String(o === w));
       });
-      li.appendChild(w); list.appendChild(li);
+      show();
     });
-    group.appendChild(h); group.appendChild(list); group.appendChild(detail);
-    groupsEl.appendChild(group);
+    li.appendChild(w); list.appendChild(li);
   });
+  var group = el("div", { class: "wgroup" });
+  group.appendChild(list); group.appendChild(detail);
+  groupsEl.appendChild(group);
 
-  var groups = groupsEl.querySelectorAll(".wgroup");
+  var wheels = groupsEl.querySelectorAll(".wheel");
   if (!reduce && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
+      var batch = 0;
       entries.forEach(function (en) {
-        if (en.isIntersecting) { animateGroup(en.target); io.unobserve(en.target); }
+        if (en.isIntersecting) { animateWheel(en.target, batch++ * 120); io.unobserve(en.target); }
       });
-    }, { threshold: 0.35 });
-    Array.prototype.forEach.call(groups, function (g) { io.observe(g); });
+    }, { threshold: 0.6 });
+    Array.prototype.forEach.call(wheels, function (w) { io.observe(w); });
   } else {
-    Array.prototype.forEach.call(groups, function (g) {
-      Array.prototype.forEach.call(g.querySelectorAll(".wheel"), function (w) {
-        var st = w._wheel;
-        st.mask.setAttribute("stroke-dashoffset", 100 - st.score * 10);
-        st.num.textContent = String(st.score);
-        w.setAttribute("data-done", "true");
-      });
+    Array.prototype.forEach.call(wheels, function (w) {
+      var st = w._wheel;
+      st.mask.setAttribute("stroke-dashoffset", 100 - st.score * 10);
+      st.num.textContent = String(st.score);
+      w.setAttribute("data-done", "true");
     });
   }
 

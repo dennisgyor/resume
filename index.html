@@ -21,7 +21,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=Jost:wght@500;600&display=swap">
   <link rel="stylesheet" href="css/site.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Dennis W. Gyor","jobTitle":"President & Owner","worksFor":{"@type":"Organization","name":"Acoustica","url":"https://acoustica.io"},"url":"https://dennisgyor.github.io/resume/","sameAs":["https://github.com/dennisgyor","https://www.linkedin.com/in/dennis-gyor-0a5aa01"]}
@@ -63,14 +63,20 @@
         </div>
       </div>
       <a class="hero-product" href="https://acoustica.io" rel="noopener" aria-label="Acoustica.io, guitar practice tracker. Visit the site.">
-        <picture>
-          <source srcset="img/acoustica.webp" type="image/webp">
-          <img src="img/acoustica.jpg" width="1000" height="298" alt="" fetchpriority="high">
-        </picture>
+        <span class="ac-media">
+          <picture>
+            <source srcset="img/acoustica-stage.webp" type="image/webp">
+            <img src="img/acoustica-stage.jpg" width="1100" height="518" alt="" fetchpriority="high">
+          </picture>
+          <span class="ac-lockup">
+            <svg class="ac-mark" viewBox="0 0 1521.4 1000" aria-hidden="true"><defs><linearGradient id="acg" x1="0" y1="0" x2="0" y2="1000" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd171"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#b8862f"/></linearGradient></defs><g fill="url(#acg)"><circle cx="22.8" cy="500" r="20.5"/><rect x="88.5" y="453.1" width="42" height="93.8" rx="21"/><rect x="179.6" y="417.6" width="42" height="164.9" rx="21"/><rect x="271.3" y="372.4" width="42" height="255.1" rx="21"/><rect x="364.5" y="314" width="42" height="372" rx="21"/><rect x="458" y="241.4" width="42" height="517.2" rx="21"/><rect x="551" y="164" width="42" height="672.1" rx="21"/><rect x="644.7" y="81.6" width="42" height="836.9" rx="21"/><rect x="739.7" y="0" width="42" height="1000" rx="21"/><rect x="834.7" y="81.6" width="42" height="836.9" rx="21"/><rect x="928.4" y="164" width="42" height="672.1" rx="21"/><rect x="1021.3" y="241.4" width="42" height="517.2" rx="21"/><rect x="1114.9" y="314" width="42" height="372" rx="21"/><rect x="1208.1" y="372.4" width="42" height="255.1" rx="21"/><rect x="1299.8" y="417.6" width="42" height="164.9" rx="21"/><rect x="1390.9" y="453.1" width="42" height="93.8" rx="21"/><circle cx="1498.6" cy="500" r="20.5"/></g></svg>
+            <span class="ac-word">ACOUSTICA<span>.io</span></span>
+          </span>
+        </span>
         <span class="hero-product-meta">
           <span class="hero-product-now">What I'm building now</span>
-          <span class="hero-product-desc">Track practice, learn the fretboard, chords and scales, and earn badges. Free for every guitarist.</span>
-          <span class="hero-product-go">Visit acoustica.io<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="hero-product-desc">Free guitar practice tracker. Log sessions, explore the fretboard, master chords and scales, set goals and earn badges.</span>
+          <span class="ac-btn">Visit acoustica.io<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </span>
       </a>
     </section>
@@ -90,6 +96,7 @@
       <p class="sr-only" id="filter-status" aria-live="polite"></p>
       <ul class="cards">
         <li class="card card--products feature" data-kinds="products">
+          <picture class="card-media"><source srcset="img/acoustica-fretboard.webp" type="image/webp"><img src="img/acoustica-fretboard.jpg" width="1000" height="326" alt="Acoustica's fretboard explorer showing scale intervals on all six strings" loading="lazy"></picture>
           <p class="card-kind">Product</p>
           <h3 class="card-title">Acoustica</h3>
           <p class="card-body">Guitar practice tracker I run as President &amp; Owner. Log sessions, explore the fretboard, learn chords and scales, set goals and earn badges. Free for every guitarist.</p>
@@ -214,11 +221,11 @@
     <section id="skills" class="section section--skills" aria-labelledby="skills-h">
       <div class="section-head">
         <h2 id="skills-h">Skill wheels</h2>
-        <p>Each wheel is a self-rating out of ten. Hover, tap or focus a wheel to see where the skill comes from.</p>
+        <p>Ten areas I work in, each rated out of ten. Open a wheel to see the experience and tools behind it.</p>
       </div>
       <div class="wheel-groups" id="wheel-groups"></div>
       <noscript>
-        <p class="noscript">Skills: Python, JavaScript, TypeScript, Ruby, Bash, React, Three.js, PWAs, AWS, Cloudflare Workers, Flask, Node.js, Azure, AI agents and LLM tooling, game design, trading bots, Linux, CI/CD, Docker, Ansible, test automation, JMeter, engineering leadership, Agile, release management, Atlassian administration.</p>
+        <p class="noscript">Engineering leadership 9/10, project and product management 9/10, technology consulting 8/10, quality engineering and test strategy 9/10, DevOps and cloud 8/10, Linux 8/10, AI development 8/10, software development 7/10, game development 7/10, trading and fintech 7/10.</p>
       </noscript>
     </section>
 
@@ -249,7 +256,7 @@
         <li class="job">
           <details open>
             <summary>
-              <span class="job-dates"><time>Aug 2019</time> – <time>Present</time></span>
+              <span class="job-dates"><time>Sep 2019</time> – <time>Sep 2020</time></span>
               <span class="job-role">Director of Engineering</span>
               <span class="job-co">Cerity Inc.</span>
               <svg class="job-chev" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
