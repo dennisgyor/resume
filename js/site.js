@@ -64,6 +64,7 @@
     return "rgb(" + c.join(" ") + ")";
   }
 
+  var R = 38; // ring radius in the 120 x 120 wheel
   function polar(r, deg) {
     var a = (deg - 90) * Math.PI / 180;
     return [60 + r * Math.cos(a), 60 + r * Math.sin(a)];
@@ -74,10 +75,11 @@
     var len = Math.max(0, v * 10);
     st.fill.setAttribute("stroke-dasharray", len.toFixed(2) + " 200");
     st.fill.style.opacity = len > 0.05 ? "1" : "0";
-    var tip = polar(45, v * 36);
+    var tip = polar(R, v * 36);
     st.tip.setAttribute("cx", tip[0].toFixed(2)); st.tip.setAttribute("cy", tip[1].toFixed(2));
     st.tip.style.opacity = len > 0.05 ? "1" : "0";
     st.ticks.forEach(function (tk) { tk.el.classList.toggle("on", tk.v <= v + 0.001); });
+    st.nums.forEach(function (n, i) { n.classList.toggle("on", i + 1 <= v + 0.001); });
     st.num.textContent = String(Math.round(v));
   }
 
@@ -88,29 +90,36 @@
       "aria-label": skill.name + ": " + score + " out of 10" });
     b.style.setProperty("--g", color);
     if (score >= 9) b.classList.add("is-top");
-    var svg = el("svg", { viewBox: "0 0 120 120", "aria-hidden": "true", focusable: "false" }, true);
+    var svg = el("svg", { viewBox: "-1 -1 122 122", "aria-hidden": "true", focusable: "false" }, true);
     // bezel: a major tick at every whole rating, a minor tick halfway between
     var ticks = [], gTicks = el("g", { class: "ticks" }, true);
     for (var i = 1; i <= 20; i++) {
       var v = i / 2, major = i % 2 === 0;
-      var p1 = polar(57.5, v * 36), p2 = polar(major ? 52 : 54.6, v * 36);
+      var p1 = polar(49, v * 36), p2 = polar(major ? 45 : 46.8, v * 36);
       var ln = el("line", { x1: p1[0].toFixed(2), y1: p1[1].toFixed(2), x2: p2[0].toFixed(2), y2: p2[1].toFixed(2),
         class: major ? "tk tk-major" : "tk tk-minor" }, true);
       gTicks.appendChild(ln); ticks.push({ el: ln, v: v });
     }
-    var track = el("circle", { cx: 60, cy: 60, r: 45, class: "track" }, true);
-    var fill = el("circle", { cx: 60, cy: 60, r: 45, class: "fill", pathLength: 100,
+    // speedometer numerals 1-10 outside the ticks; they light up as the fill passes them
+    var nums = [], gNums = el("g", { class: "tnums" }, true);
+    for (var n = 1; n <= 10; n++) {
+      var q = polar(55.5, n * 36);
+      var tn = el("text", { x: q[0].toFixed(2), y: q[1].toFixed(2), "text-anchor": "middle", "dominant-baseline": "central", class: "tn" }, true);
+      tn.textContent = String(n); gNums.appendChild(tn); nums.push(tn);
+    }
+    var track = el("circle", { cx: 60, cy: 60, r: R, class: "track" }, true);
+    var fill = el("circle", { cx: 60, cy: 60, r: R, class: "fill", pathLength: 100,
       "stroke-dasharray": "0 200", transform: "rotate(-90 60 60)" }, true);
-    var tip = el("circle", { cx: 60, cy: 15, r: 1.6, class: "tip" }, true);
-    var num = el("text", { x: 60, y: 58, "text-anchor": "middle", "dominant-baseline": "middle", class: "num" }, true);
-    var den = el("text", { x: 60, y: 82, "text-anchor": "middle", class: "den" }, true);
+    var tip = el("circle", { cx: 60, cy: 60 - R, r: 1.5, class: "tip" }, true);
+    var num = el("text", { x: 60, y: 57, "text-anchor": "middle", "dominant-baseline": "middle", class: "num" }, true);
+    var den = el("text", { x: 60, y: 77, "text-anchor": "middle", class: "den" }, true);
     den.textContent = "/ 10";
-    svg.appendChild(gTicks); svg.appendChild(track); svg.appendChild(fill); svg.appendChild(tip);
+    svg.appendChild(gNums); svg.appendChild(gTicks); svg.appendChild(track); svg.appendChild(fill); svg.appendChild(tip);
     svg.appendChild(num); svg.appendChild(den);
     var name = el("span", { class: "wheel-name" });
     name.textContent = skill.name;
     b.appendChild(svg); b.appendChild(name);
-    b._wheel = { score: score, fill: fill, tip: tip, num: num, ticks: ticks, skill: skill, color: color };
+    b._wheel = { score: score, fill: fill, tip: tip, num: num, ticks: ticks, nums: nums, skill: skill, color: color };
     setWheel(b._wheel, reduce ? score : 0);
     return b;
   }
