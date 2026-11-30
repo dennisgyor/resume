@@ -32,6 +32,8 @@ const W = 1200;
     await document.fonts.ready;
   });
   await page.waitForTimeout(300);
+  // preview image for the PDF viewer page on phones (top of the page, as in the PDF)
+  await page.screenshot({ path: 'img/resume-preview.jpg', type: 'jpeg', quality: 82, fullPage: true, clip: { x: 0, y: 0, width: W, height: 1500 } });
   const H = await page.evaluate(() => Math.ceil(document.documentElement.scrollHeight));
   await page.pdf({ path: out, width: W + 'px', height: H + 'px', printBackground: true,
     margin: { top: 0, bottom: 0, left: 0, right: 0 }, pageRanges: '1' });

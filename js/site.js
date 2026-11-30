@@ -17,7 +17,7 @@
   });
 
   /* ---------- current section in nav ---------- */
-  var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
   if ("IntersectionObserver" in window) {
     var navIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -44,7 +44,7 @@
   });
   if (location.hash.length > 1) openRole(location.hash.slice(1));
 
-  /* ---------- skill wheels ---------- */
+  /* ---------- skills ---------- */
   var groupsEl = document.getElementById("wheel-groups");
   var data = window.SKILL_WHEELS || [];
   var uid = 0;
@@ -141,7 +141,7 @@
 
   var detail = el("div", { class: "wdetail", id: "wdetail", "aria-live": "polite" });
   var hint = el("p", { class: "wdetail-hint" });
-  hint.textContent = "Hover, tap or focus a wheel to see where the rating comes from.";
+  hint.textContent = "Hover, tap or focus a skill to see where the rating comes from.";
   detail.appendChild(hint);
   var list = el("ul", { class: "wheels" });
   data.forEach(function (s) {
