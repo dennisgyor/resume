@@ -6,7 +6,7 @@
  */
 window.SKILL_WHEELS = [
   { name: "Engineering Leadership", score: 7, hue: "amber",
-    detail: "Led operations and engineering at Texas HHSC and Cerity, and built or rebuilt QA and engineering orgs at American Homes for Rent, Hanger, PostUp and IPsoft, onshore and offshore.",
+    detail: "Led operations and engineering at Texas HHSC and Cerity, and built or rebuilt QA and engineering orgs at American Homes 4 Rent, Hanger, PostUp and IPsoft, onshore and offshore.",
     tools: ["Org design", "Engineering KPIs", "Hiring", "Offshore teams", "Vendor management", "Mentoring", "Blameless culture"] },
   { name: "Project & Product Management", score: 9, hue: "coral",
     detail: "Large cross-functional programs for the State of Texas, SDLC design and releases, including a $32M EHR rollout and executive briefings.",
