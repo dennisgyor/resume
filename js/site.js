@@ -33,25 +33,6 @@
     });
   }
 
-  /* ---------- project filters ---------- */
-  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
-  var status = document.getElementById("filter-status");
-  chips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      var f = chip.getAttribute("data-filter");
-      chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
-      var shown = 0;
-      cards.forEach(function (card) {
-        var kinds = card.getAttribute("data-kinds").split(" ");
-        var show = f === "all" || kinds.indexOf(f) !== -1;
-        card.hidden = !show;
-        if (show) shown++;
-      });
-      status.textContent = "Showing " + shown + " project" + (shown === 1 ? "" : "s") + ".";
-    });
-  });
-
   /* ---------- skill wheels ---------- */
   var groupsEl = document.getElementById("wheel-groups");
   var data = window.SKILL_WHEELS || [];

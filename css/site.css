@@ -121,52 +121,18 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   .hero { grid-template-columns: 1fr; align-items: start; }
 }
 
-/* ---------- projects ---------- */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-.chip { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--line); background: transparent; color: var(--text); font: 600 .98rem var(--body); cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
-.chip:hover { border-color: var(--muted); }
-.chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
-
-.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; }
-.card { --kind: var(--hue-cyan); position: relative; display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); border-top: 4px solid var(--kind); }
-.card[hidden] { display: none; }
-.card--products { --kind: var(--hue-amber); }
-.card--games { --kind: var(--hue-green); }
-.card--trading { --kind: var(--hue-coral); }
-.card--tools { --kind: var(--hue-blue); }
-.card-kind { margin: 0; color: var(--kind); font-weight: 700; font-size: .9rem; }
-.card-title { font-size: 1.6rem; font-weight: 800; overflow-wrap: anywhere; }
-.card-body { margin: 0; color: var(--muted); flex: 1; }
-.card-stack { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.card-stack li { padding: 3px 10px; border-radius: 999px; background: var(--surface-2); font-size: .85rem; color: var(--text); }
-.card-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; color: var(--text); text-decoration: none; align-self: flex-start; }
-.card-link:hover { color: var(--kind); }
-.card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.card:has(.card-link):hover { border-color: var(--kind); }
-.card-private { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: .95rem; }
-
-.card.feature { grid-column: span 2; padding: 0 28px 24px; background: var(--ac-bg); border-color: rgba(217, 164, 65, .35); border-top-color: var(--ac-gold-1); overflow: hidden; }
-.card.feature .card-kind { color: var(--ac-gold-0); }
-.card.feature:hover { border-color: var(--ac-gold-1); }
-.card.feature .card-link:hover { color: var(--ac-gold-0); }
-.card-media { display: block; margin: 0 -28px 8px; border-bottom: 1px solid rgba(217, 164, 65, .25); }
-.card-media img { width: 100%; aspect-ratio: 1000 / 326; object-fit: cover; }
-.card.feature .card-title { font-size: clamp(2.2rem, 4.5vw, 3.25rem); }
-.card.feature .card-body { font-size: 1.15rem; color: var(--text); max-width: 52ch; }
-@media (max-width: 640px) { .card.feature { grid-column: auto; padding: 0 22px 20px; } .card-media { margin: 0 -22px 8px; } }
-
 /* ---------- skill wheels ---------- */
 .wgroup { --hue: var(--hue-amber); display: grid; gap: 18px; }
 .wheels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 900px) { .wheels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
-.wheel { --hue: var(--hue-amber); width: 100%; height: 100%; display: grid; grid-template-rows: auto 1fr; justify-items: center; gap: 12px; padding: 20px 12px 18px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); cursor: pointer; font: inherit; transition: background-color .15s, border-color .15s; }
+@media (max-width: 600px) { .wheels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .wheels li:last-child:nth-child(3n+1) { grid-column: 2; } }
+.wheel { --hue: var(--hue-amber); width: 100%; height: 100%; display: grid; grid-template-rows: auto 1fr; justify-items: center; gap: 10px; padding: 16px 10px 14px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); cursor: pointer; font: inherit; transition: background-color .15s, border-color .15s; }
 .wheel:hover, .wheel[aria-pressed="true"] { background: var(--surface-2); border-color: var(--hue); }
-.wheel svg { width: 100%; max-width: 156px; height: auto; overflow: visible; }
+.wheel svg { width: 100%; max-width: 124px; height: auto; overflow: visible; }
 .wheel .track { stroke: var(--line); }
 .wheel .fill { stroke: var(--hue); }
 .wheel .num { fill: var(--text); font: 800 40px var(--display); font-variant-numeric: tabular-nums; }
 .wheel .den { fill: var(--muted); font: 600 16px var(--body); }
-.wheel-name { font: 700 1.05rem/1.2 var(--display); text-align: center; display: flex; align-items: center; justify-content: center; }
+.wheel-name { font: 700 .98rem/1.2 var(--display); overflow-wrap: break-word; hyphens: auto; max-width: 100%; text-align: center; display: flex; align-items: center; justify-content: center; }
 .wdetail { --hue: var(--hue-amber); min-height: 8.5em; padding: 18px 20px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--hue); }
 .wdetail p { margin: 0; }
 .wdetail-hint { color: var(--muted); }
@@ -216,11 +182,12 @@ section[id], footer[id] { scroll-margin-top: 76px; }
 .contact a:hover { border-color: var(--accent); color: var(--accent); }
 .footer-fine { margin: 48px 0 0; color: var(--muted); font-size: .9rem; }
 
-@media (max-width: 480px) {
-  .wheel { padding: 16px 8px 14px; gap: 10px; }
-  .wheel svg { max-width: 120px; }
-  .wheel-name { font-size: .95rem; }
+@media (max-width: 600px) {
+  .wheel { padding: 10px 4px 10px; gap: 6px; border-radius: 14px; min-height: 44px; }
+  .wheel svg { max-width: 76px; }
+  .wheel-name { font-size: .78rem; line-height: 1.15; }
 }
+
 
 .job:first-child::before { border-color: var(--accent); background: var(--accent); }
 .edu { margin-top: 40px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); max-width: 78ch; }

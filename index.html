@@ -43,7 +43,6 @@
         <span>Menu</span>
       </button>
       <nav id="site-nav" class="nav" aria-label="Sections">
-        <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
@@ -58,7 +57,7 @@
         <p class="hero-role">President &amp; Owner of <a href="https://acoustica.io" rel="noopener">Acoustica</a>.</p>
         <p class="hero-lede">IT leader with cloud, engineering, product management and government process experience. Most recently I ran programs and operations for the State of Texas Health and Human Services Commission. Now I build products, games and trading tools, often alongside a team of AI agents.</p>
         <div class="hero-ctas">
-          <a class="btn btn--solid" href="#projects">See my projects</a>
+          <a class="btn btn--solid" href="#experience">See my experience</a>
           <a class="btn btn--line" href="mailto:dennisgyor@gmail.com">Email me</a>
         </div>
       </div>
@@ -79,143 +78,6 @@
           <span class="ac-btn">Visit acoustica.io<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </span>
       </a>
-    </section>
-
-    <section id="projects" class="section" aria-labelledby="projects-h">
-      <div class="section-head">
-        <h2 id="projects-h">Projects</h2>
-        <p>A company I own, four games, and the trading and infrastructure tools I've built along the way.</p>
-      </div>
-      <div class="filters" role="group" aria-label="Filter projects">
-        <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="chip" data-filter="products" aria-pressed="false">Products</button>
-        <button type="button" class="chip" data-filter="games" aria-pressed="false">Games</button>
-        <button type="button" class="chip" data-filter="trading" aria-pressed="false">Trading &amp; Finance</button>
-        <button type="button" class="chip" data-filter="tools" aria-pressed="false">Tools</button>
-      </div>
-      <p class="sr-only" id="filter-status" aria-live="polite"></p>
-      <ul class="cards">
-        <li class="card card--products feature" data-kinds="products">
-          <picture class="card-media"><source srcset="img/acoustica-fretboard.webp" type="image/webp"><img src="img/acoustica-fretboard.jpg" width="1000" height="326" alt="Acoustica's fretboard explorer showing scale intervals on all six strings" loading="lazy"></picture>
-          <p class="card-kind">Product</p>
-          <h3 class="card-title">Acoustica</h3>
-          <p class="card-body">Guitar practice tracker I run as President &amp; Owner. Log sessions, explore the fretboard, learn chords and scales, set goals and earn badges. Free for every guitarist.</p>
-          <ul class="card-stack" aria-label="Built with"><li>TypeScript</li><li>React</li><li>PWA</li></ul>
-          <a class="card-link" href="https://acoustica.io" rel="noopener">Visit acoustica.io<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </li>
-        <li class="card card--products " data-kinds="products">
-          <p class="card-kind">Product</p>
-          <h3 class="card-title">Vesta Sync</h3>
-          <p class="card-body">Property management platform for short-term rentals: listings, bookings and operations in one place.</p>
-          <ul class="card-stack" aria-label="Built with"><li>Web app</li><li>Cloud</li></ul>
-          <span class="card-private">Private project</span>
-        </li>
-        <li class="card card--games " data-kinds="games">
-          <p class="card-kind">Game</p>
-          <h3 class="card-title">Gridiron Dynasty</h3>
-          <p class="card-body">American football franchise and coaching sim set in a fictional league, the American Gridiron League. Draft, coach and build a dynasty.</p>
-          <ul class="card-stack" aria-label="Built with"><li>Simulation</li><li>Web</li></ul>
-          <span class="card-private">Private project</span>
-        </li>
-        <li class="card card--games " data-kinds="games">
-          <p class="card-kind">Game</p>
-          <h3 class="card-title">D-Roll Baseball</h3>
-          <p class="card-body">Baseball dice game with legendary rosters, built as an Android-first PWA.</p>
-          <ul class="card-stack" aria-label="Built with"><li>TypeScript</li><li>PWA</li></ul>
-          <span class="card-private">Private project</span>
-        </li>
-        <li class="card card--games " data-kinds="games">
-          <p class="card-kind">Game</p>
-          <h3 class="card-title">Baseball Dice</h3>
-          <p class="card-body">3D baseball played with two six-sided dice, rendered in Three.js for Android.</p>
-          <ul class="card-stack" aria-label="Built with"><li>Three.js</li><li>3D</li></ul>
-          <span class="card-private">Private project</span>
-        </li>
-        <li class="card card--games " data-kinds="games">
-          <p class="card-kind">Game</p>
-          <h3 class="card-title">Hook and Cross</h3>
-          <p class="card-body">Real-time, turn-based boxing card game.</p>
-          <ul class="card-stack" aria-label="Built with"><li>TypeScript</li><li>Card game</li></ul>
-          <span class="card-private">Private project</span>
-        </li>
-        <li class="card card--trading " data-kinds="trading">
-          <p class="card-kind">Trading</p>
-          <h3 class="card-title">AI trading bot</h3>
-          <p class="card-body">AI-driven bot that trades through a brokerage API.</p>
-          <ul class="card-stack" aria-label="Built with"><li>Python</li><li>LLMs</li></ul>
-          <span class="card-private">Private project</span>
-        </li>
-        <li class="card card--trading " data-kinds="trading tools">
-          <p class="card-kind">Trading</p>
-          <h3 class="card-title">Pyttrex</h3>
-          <p class="card-body">Command line client in Python for the Bittrex cryptocurrency exchange.</p>
-          <ul class="card-stack" aria-label="Built with"><li>Python</li><li>CLI</li></ul>
-          <a class="card-link" href="https://github.com/dennisgyor/Pyttrex" rel="noopener">Pyttrex on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </li>
-        <li class="card card--trading " data-kinds="trading">
-          <p class="card-kind">Trading</p>
-          <h3 class="card-title">oandapybot</h3>
-          <p class="card-body">Simple Python bot for trading forex on OANDA.</p>
-          <ul class="card-stack" aria-label="Built with"><li>Python</li><li>Forex</li></ul>
-          <a class="card-link" href="https://github.com/dennisgyor/oandapybot" rel="noopener">oandapybot on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </li>
-        <li class="card card--trading " data-kinds="trading">
-          <p class="card-kind">Trading</p>
-          <h3 class="card-title">blockchain_python</h3>
-          <p class="card-body">A blockchain built from scratch in Python to understand the protocol at a deeper level.</p>
-          <ul class="card-stack" aria-label="Built with"><li>Python</li><li>Blockchain</li></ul>
-          <a class="card-link" href="https://github.com/dennisgyor/blockchain_python" rel="noopener">blockchain_python on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </li>
-        <li class="card card--trading " data-kinds="trading tools">
-          <p class="card-kind">Trading</p>
-          <h3 class="card-title">BTCconverter</h3>
-          <p class="card-body">Python CLI that compares currency prices against BTC using forex-python.</p>
-          <ul class="card-stack" aria-label="Built with"><li>Python</li><li>CLI</li></ul>
-          <a class="card-link" href="https://github.com/dennisgyor/BTCconverter" rel="noopener">BTCconverter on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </li>
-        <li class="card card--trading " data-kinds="trading tools">
-          <p class="card-kind">Tool</p>
-          <h3 class="card-title">PT_Ansible</h3>
-          <p class="card-body">Ansible playbook that upgrades ProfitTrailer bot releases on a Raspberry Pi 3.</p>
-          <ul class="card-stack" aria-label="Built with"><li>Ansible</li><li>Raspberry Pi</li></ul>
-          <a class="card-link" href="https://github.com/dennisgyor/PT_Ansible" rel="noopener">PT_Ansible on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </li>
-        <li class="card card--tools " data-kinds="tools">
-          <p class="card-kind">Tool</p>
-          <h3 class="card-title">psifos</h3>
-          <p class="card-body">Blockchain token experiment for secure voting and decision making, in Node.js.</p>
-          <ul class="card-stack" aria-label="Built with"><li>JavaScript</li><li>Node.js</li></ul>
-          <a class="card-link" href="https://github.com/dennisgyor/psifos" rel="noopener">psifos on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </li>
-        <li class="card card--tools " data-kinds="tools">
-          <p class="card-kind">Tool</p>
-          <h3 class="card-title">docker-ghost-template</h3>
-          <p class="card-body">Docker Compose stack for a Ghost blog with Node, an NGINX proxy and a database.</p>
-          <ul class="card-stack" aria-label="Built with"><li>Docker</li><li>NGINX</li></ul>
-          <a class="card-link" href="https://github.com/dennisgyor/docker-ghost-template" rel="noopener">docker-ghost-template on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </li>
-        <li class="card card--tools " data-kinds="tools">
-          <p class="card-kind">Tool</p>
-          <h3 class="card-title">HarmonyTest</h3>
-          <p class="card-body">Lightweight Python Flask app built over the Harmony API.</p>
-          <ul class="card-stack" aria-label="Built with"><li>Python</li><li>Flask</li></ul>
-          <a class="card-link" href="https://github.com/dennisgyor/HarmonyTest" rel="noopener">HarmonyTest on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </li>
-        <li class="card card--tools " data-kinds="tools">
-          <p class="card-kind">Tool</p>
-          <h3 class="card-title">AWS_Lambda</h3>
-          <p class="card-body">Python AWS Lambda take-home assignment.</p>
-          <ul class="card-stack" aria-label="Built with"><li>Python</li><li>AWS Lambda</li></ul>
-          <a class="card-link" href="https://github.com/dennisgyor/AWS_Lambda" rel="noopener">AWS_Lambda on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </li>
-        <li class="card card--tools " data-kinds="tools">
-          <p class="card-kind">Tool</p>
-          <h3 class="card-title">VBHC</h3>
-          <p class="card-body">Front-end mockup of a value-based health care application.</p>
-          <ul class="card-stack" aria-label="Built with"><li>HTML</li><li>CSS</li></ul>
-          <a class="card-link" href="https://github.com/dennisgyor/VBHC" rel="noopener">VBHC on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </li>
-      </ul>
     </section>
 
     <section id="skills" class="section section--skills" aria-labelledby="skills-h">
