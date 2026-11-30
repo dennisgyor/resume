@@ -178,14 +178,16 @@
   groupsEl.appendChild(group);
 
   var wheels = groupsEl.querySelectorAll(".wheel");
+  // Charge-up: the whole grid charges together, the first time any of it is on screen
+  // (straight away on load if it is already visible), with a short stagger.
+  function chargeAll() {
+    Array.prototype.forEach.call(wheels, function (w, i) { animateWheel(w, i * 70); });
+  }
   if (!reduce && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
-      var batch = 0;
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { animateWheel(en.target, batch++ * 120); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.6 });
-    Array.prototype.forEach.call(wheels, function (w) { io.observe(w); });
+      if (entries.some(function (en) { return en.isIntersecting; })) { io.disconnect(); chargeAll(); }
+    }, { threshold: 0, rootMargin: "0px 0px -12% 0px" });
+    io.observe(list);
   } else {
     Array.prototype.forEach.call(wheels, function (w) {
       var st = w._wheel;

@@ -139,7 +139,7 @@ section[id], footer[id] { scroll-margin-top: 76px; }
 .wheel.is-top svg .fill { filter: drop-shadow(0 0 2.5px color-mix(in srgb, var(--g) 45%, transparent)); }
 .wheel .num { fill: #f7f3ea; font: 800 30px var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .wheel .den { fill: var(--muted); font: 600 9px var(--body); letter-spacing: .14em; }
-.wheel .tn { fill: rgba(255, 255, 255, .26); font: 700 9.5px var(--body); font-variant-numeric: tabular-nums; transition: fill .2s; }
+.wheel .tn { fill: rgba(255, 255, 255, .26); font: 700 10px var(--body); font-variant-numeric: tabular-nums; transition: fill .2s; }
 .wheel .tn.on { fill: color-mix(in srgb, var(--g) 82%, #fff); }
 .wheel-name { font: 700 .98rem/1.2 var(--display); overflow-wrap: break-word; hyphens: auto; max-width: 100%; text-align: center; display: flex; align-items: center; justify-content: center; }
 .wdetail { --hue: var(--hue-amber); min-height: 8.5em; padding: 18px 20px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--hue); }
