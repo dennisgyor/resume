@@ -1,488 +1,511 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <title>Dgyor resume</title>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Dgyor Resume">
-    <meta name="author" content="Dennis Gyor">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
-    <!-- imports -->
-    <!-- install less -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/less.js/2.7.1/less.min.js"></script>
-    <!-- install jquery -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
-    <!-- install green sock animation (for scrollmagic) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.19.0/TweenMax.min.js"></script>
-    <!-- install ScrollMagic and indicator debugger -->
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.5/ScrollMagic.min.js"></script>
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.5/plugins/debug.addIndicators.min.js"></script>
-    <!-- latest compiled and minified JavaScript -->
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
-    <!-- stats.js -->
-    <script src="js/lib/stats.js"></script>
-    <!-- Custom Fonts -->
-    <link href="font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css">
-    <!-- CSS -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/app.css" rel="stylesheet">
-    <!-- Optional theme -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">
-    <!-- Slick Carousel libs -->
-    <link rel="stylesheet" type="text/css" href="slick/slick.css"/>
-    <link rel="stylesheet" type="text/css" href="slick/slick-theme.css"/>
-    <!-- Slick CDN refs -->
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/jquery.slick/1.6.0/slick.css"/>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/jquery.slick/1.6.0/slick.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dennis Gyor, President &amp; Owner of Acoustica</title>
+  <meta name="description" content="Dennis Gyor is President and Owner of Acoustica, an engineering leader with 15+ years in QA, DevOps and cloud, and a builder of games, trading tools and AI-driven products.">
+  <meta name="author" content="Dennis Gyor">
+  <meta name="theme-color" content="#0d1424">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://dennisgyor.github.io/resume/">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Dennis Gyor">
+  <meta property="og:title" content="Dennis Gyor, President &amp; Owner of Acoustica">
+  <meta property="og:description" content="President and Owner of Acoustica. 15+ years leading QA, DevOps and cloud teams. Builder of games, trading tools and AI-driven products.">
+  <meta property="og:url" content="https://dennisgyor.github.io/resume/">
+  <meta property="og:image" content="https://dennisgyor.github.io/resume/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Dennis W. Gyor","jobTitle":"President & Owner","worksFor":{"@type":"Organization","name":"Acoustica","url":"https://acoustica.io"},"url":"https://dennisgyor.github.io/resume/","sameAs":["https://github.com/dennisgyor","https://www.linkedin.com/in/dennis-gyor-0a5aa01"]}
+  </script>
+  <script defer src="js/skills-data.js"></script>
+  <script defer src="js/site.js"></script>
 </head>
-
 <body>
-    <!-- Navigation -->
-    <a id="menu-toggle" href="#" class="btn btn-light btn-lg toggle"><i class="fa fa-bars"></i></a>
-    <nav id="sidebar-wrapper">
-        <ul class="sidebar-nav">
-            <a id="menu-close" href="#" class="btn btn-dark btn-lg pull-right toggle"><i class="fa fa-times"></i></a>
-            <li class="sidebar-brand">
-                <a href="#top" onclick=$ ( "#menu-close").click();>Menu</a>
-            </li>
-            <li>
-                <a href="#summary" onclick=$ ( "#menu-close").click();>Summary</a>
-            </li>
-            <li>
-                <a href="#resume_menu" onclick=$ ( "#menu-close").click();>Resume</a>
-            </li>
-            <li>
-                <a href="#skills" onclick=$ ( "#menu-close").click();>Skills</a>
-            </li>
-            <li>
-                <a href="#experience" onclick=$ ( "#menu-close").click();>Experience</a>
-            </li>
-            <li>
-                <a href="https://dennisgyor.github.io/resume/" onclick=$ ( "#menu-close").click();>Blog</a>
-            </li>
-            <li>
-                <a href="#interactive_map" onclick=$ ( "#menu-close").click();>Interacitve Map</a>
-            </li>
-        </ul>
-    </nav>
-    <!-- Dynamic particles using particle.js on the landing page. -->
-    <!-- count particles -->
-    <div class="count-particles">
-        <span class="js-count-particles">--</span> particles
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="mark" href="#top" aria-label="Dennis Gyor, back to top">
+        <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#2c3b5f" stroke-width="5"/><circle cx="20" cy="20" r="16" fill="none" stroke="#ffb547" stroke-width="5" stroke-dasharray="70 100.5" transform="rotate(-90 20 20)"/></svg>
+        <span>Dennis Gyor</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav id="site-nav" class="nav" aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- particles.js container -->
-    <div id="particles-js"></div>
-
-    <!-- scripts -->
-    <script src="js/particles.js"></script>
-    <script src="js/app.js"></script>
-
-    <!-- Home -->
-    <header id="top" class="header">
-        <div class="text-vertical-center">
-            <h1>Dennis W. Gyor</h1>
-            <div class="quote">
-                <h2><strong>Somebody once said that in looking for people to hire,
-                    you look for three qualities: integrity, intelligence, and energy,
-                    and if you don’t have the first, the other two will kill you.</strong></h2>
-                <h2 style="padding-left: 100px;">~Warren Buffett</h2>
-            </div>
-            <a href="#summary" class="btn btn-light btn-light-circle">ENTER</a>
-        </div>
-    </header>
-    <!-- Summary -->
-    <section id="summary" class="services">
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-12">
-                    <h2 class="text-center">Summary</h2>
-                    <p>
-                        As a technical professional and leader with more than fifteen years of combined experience in the healthcare, insurance, financial, and technology services industries. Focusing on technical project management, product deployments, cloud based solutions and crafted end to end quality engineering
-                        initiatives. I possess proven ability in providing effective leadership when establishing strategy, goals and priorities for technical organizations.
-                    </p>
-                    <p><br>Key strengths include collaborating with development/IT to establish and apply quality processes, test architecture/code, and creating a positive culture and work ethic emphasizing a blameless culture. Having successfully managed multiple software projects
-                        and achieved consistent measurable increase in software quality.
-                    </p>
-                    <br>Examples of key achievements include:</br>
-                    <br>
-                    <ul>
-                        <li>Rebuilt the Cerity engineering organization by implementing a training curriculum, team heirarchy, documenting and standarized operations.</li>
-                        <li>At IPsoft, Led organization wide security and micro kernel patching for Meltdown/Spectre. Managed global PCI patching.</li>
-                        <li>Successfully led teams of professionals (testers, developers and engineers) utilizing a positive work ethic, a collaborative culture, and accountability for all actions as a team.</li>
-                        <li>Wrote <a href="https://github.com/dennisgyor/Pyttrex">Pyttrex</a>, a command line client in Python for Bittrex cryptocurrency exchange.</li>
-                        <li>Consulting at Vision Secrtiy: Planned and executed business strategy by implementing process, documentation and organizational structure that was instrumental in meeting requirements for being acquired by Cisco.</li>
-                    </ul><br>
-                    <p>
-                        For a more detailed presentation of my background and experience, please peruse the site and feel free to contact me. References are available on request.
-                    </p>
-                        <span style="display: flex; align: right;"><img style="padding-left: 70%;" src="img/Signature.png"></img></span>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Overview -->
-    <section id="resume_menu" class="services bg-primary">
-        <div class="container">
-            <div class="row text-center">
-                <div class="col-lg-10 col-lg-offset-1">
-                    <h2>Resume</h2>
-                    <div class="row">
-                        <div class="col-md-3 col-sm-6">
-                            <div class="resume-item">
-                                <i class="fa fa-info-circle fa-5x"></i>
-                                <h4>
-                                    <strong>Experience</strong>
-                                </h4>
-                                <p>Places I've been.</p>
-                                <a href="#experience" class="btn btn-light">GO</a>
-                            </div>
-                        </div>
-                        <div class="col-md-3 col-sm-6">
-                            <div class="resume-item">
-                                <i class="fa fa fa-cogs fa-5x"></i>
-                                <h4>
-                                    <strong>Skills</strong>
-                                </h4>
-                                <p>Stuff I know how to do.</p>
-                                <a href="#skills" class="btn btn-light">GO</a>
-                            </div>
-                        </div>
-                        <div class="col-md-3 col-sm-6">
-                            <div class="resume-item">
-                                <i class="fa fa-map-marker fa-5x"></i>
-                                <h4>
-                                    <strong>Map</strong>
-                                </h4>
-                                <p>Maps of the places I've been.</p>
-                                <a href="#interactive_map" class="btn btn-light">GO</a>
-                            </div>
-                        </div>
-                        <div class="col-md-3 col-sm-6">
-                            <div class="resume-item">
-                                <i class="fa fa-book fa-5x"></i>
-                                <h4>
-                                    <strong>Blog</strong>
-                                </h4>
-                                <p>Stuff I've learned.</p>
-                                <a href="" class="btn btn-light">GO</a>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- /.row (nested) -->
-                </div>
-                <!-- /.col-lg-10 -->
-            </div>
-            <!-- /.row -->
-        </div>
-        <!-- /.container -->
-    </section>
-    <!-- Adding the skill matrix graphics -->
-    <section id="skills">
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-12">
-                    <h2 class="text-center">Skills</h2>
-                    <div class="skill-list">
-                        <ol style="list-style-type:none">
-                            <li>
-                                <h4>Platforms:</h4> Unix, Linux (Debian | Red Hat), Mac OS, MS Windows, Android, iOS</li>
-                            <li>
-                                <h4>Languages:</h4> Ruby, Java, Python, JavaScript, HTML, CSS, shell scripting.</li>
-                            <li>
-                                <h4>Methodologies:</h4> Agile/SCRUM, Kanban, ITIL, Process improvement and quality project management practices.</li>
-                            <li>
-                                <h4>Test and build:</h4> Selenium Web driver, Test Rail, SOAP UI, Junit, ANT and NANT, Jenkins, Bamboo, Jmeter.</li>
-                            <li>
-                                <h4>Dev/Ops:</h4> Ansible, Virtual Box, Docker, basic networking, DNS</li>
-                            <li>
-                                <h4>Cloud/Virtualization:</h4> AWS, Azure, Openstack, vSphere/ESXi, Virtual Cloud Director</li>
-                            <li>
-                                <h4>SCM:</h4> Git, Maven, SonarQube, Bamboo, Jenkins, ANT/NANT, Artifactory.</li>
-                            <li>
-                                <h4>Other:</h4> Change Management, customer relations and consulting, training, Adobe Illustrator CS5, OmniGraffle, MS Visio, MS Project, Office and Powerpoint.</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-        <!-- add skill progress bars here -->
-    </section>
-    <!-- Employment History -->
-    <section id="experience">
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-12">
-                <h2 class="text-center">Experience</h2>
-                <div class="slick-carousel">
-                  <!-- current employment -->
-                  <div><a href="http://www.cerity.com"><img src="img/cerity-logo-tm-primary-blue-teal-1024x1024.png" alt="PostUp logo" class="img-responsive"></a>
-                      <div class="job-text">
-                          <h2>Cerity Inc. | Director of Engineering</h2>
-                          <h4>August 2019 to Present</h4>
-                              <ul>
-                                  <li>Responsible for SDETs and developers and driving engineering KPIs and regularly report to the CEO and executive team.</li>
-                                  <li>Driving technical architecture and directing infrastructure and goals to increase velocity and speed to market with quality and scalability.</li>
-                                  <li>Refactoring the SDLC and working closely with the PMO to staff projects and company initiatives.</li>
-                                  <li>Drove test automation architecture using Postman, Python, Saucelabs and Selenium 4.</li>
-                                  <li>Created Jemeter tests and plans. Subsequently handed off to SDETs.</li>
-                                  <li>Collaborated with technical leadership on Git strategy and currently building out the test and development pipeline for CI/CD deployments (feature flags, ephemeral environments, etc.)</li>
-                                  <li>Established operational and incident management model and SOPs using Jira Service Desk.</li>
-                                  <li>Collaborating with outside vendors to establish coordination and promotion of deployments into our infrastructure.</li>
-                                  <li>Set up organizational structure by implementing lead developers on projects and building out small sprint teams.</li>
-                                  <li>Introduced enterprise architecture patterns to executive leadership to establish standards and vetting new emerging technologies.</li>
-                              </ul>
-                      </div>
-                  </div>
-                  <div><a href="http://www.postup.com"><img src="img/postup_logo.png" alt="PostUp logo" class="img-responsive"></a>
-                      <div class="job-text">
-                          <h2>PostUp Inc. | Quality Assurance Manager</h2>
-                          <h4>June 2018 to July 2019</h4>
-                              <ul>
-                                  <li>Built and manage team of offshore contractors in Brazil (automated and manual engineers).</li>
-                                  <li>Collaborate with product stakeholders and development on establishing requirements (backlog grooming, UI/UX design, notifying customer base with notifications on product changes).</li>
-                                  <li>Created Release notes and notification system in Confluence. Also author customer facing release notes for company and customer base for each sprint.</li>
-                                  <li>Established the SDLC and bitbucket (git) branching, release and deployment model.</li>
-                                  <li>Architected the automated tests (Python, Requests, Selenium, Allure, Jenkins).</li>
-                                  <li>Automated SOAP UI regression tests with Jenkins and Docker.</li>
-                                  <li>Jira administration (workflows, sprint management, plugin integration).</li>
-                                  <li>Advised on infrastructure monitoring solutions and operations standards and SLAs.</li>
-                                  <li>Manage and execute the production deployments after every sprint.</li>
-                                  <li>Operations and linux support. Stakeholder in daily operations meeting.</li>
-                                  <li>Established Confluence space documenting all major initiatives and architecture.</li>
-                              </ul>
-                      </div>
-                  </div>
-                    <div><a href="http://www.ipsoft.com"><img src="img/ipsoft_logo.png" alt="IPsoft logo" class="img-responsive"></a>
-                        <div class="job-text">
-                            <h2>IPsoft Inc. | PaaS/ Dev Ops Manager</h2>
-                            <h4>June 2015 to May 2018</h4>
-                                <ul>
-                                    <li>Led organization wide security and micro kernel patching for Meltdown/Spectre patching using Foreman/Katello. Also working with company stakeholders to establish monthly PCI patching schedules.</li>
-                                    <li>Lead and coordinate a global team of engineers focused on collaborating with management in the NY office on implementing organizational structure to increase efficiency (tier system/career pathing, monthly knowledge sharing
-                                        sessions, redundancy coverage plans for critical clients). </li>
-                                    <li>Responsible for keeping production environments up and running while monitoring Nagios alerts and coordinating with the various application and client teams (DBAs, Technical Execs, Networking, Application, multiple service
-                                        teams).</li>
-                                    <li>Troubleshooting platform issues which includes the ability to understand and use the following technologies (Java, RPM, Puppet, Bash, SSH, Message queues (Active MQ), Cassandra, Apache, Tomcat, MySQL, networking, OpenVPN,
-                                        AWS).</li>
-                                    <li>Architected automated smoke tests via Ruby Selenium Web driver and XSLT transformation to generate HTML run reports. Also set up the Git repo and wrote documentation on the test architecture.</li>
-                                    <li>Take lead on triage conference bridges with external customers during outages/maintenances.</li>
-                                    <li>Internal support contact for all Atlassian issues and escalations (Confluence and Jira).</li>
-                                    <li>Collaborated with global managers by documenting and designing the L1-L3 system for platform engineers worldwide and also established guidelines and prerequisites for moving into those positions.</li>
-                                    <li>Hands on implementation of creations of CIs and adding them to the CMDB and deploying monitoring for various clients and internal infrastructure.</li>
-                                    <li>Created the defect submission process and guidelines for platform issues. Collaborate with development to prioritize defect commits and deployments for customers in production.</li>
-                                    <li>Take escalations and mentor junior team members on best practices and platform operation.</li>
-                                    <li>Designed failover solution for monitoring nodes using Azure and traffic manager.</li>
-                                </ul>
-                        </div>
-                    </div>
-                    <!-- job 1 -->
-                    <div><a href="http://www.csc.com/cloud/offerings/53410/104965-csc_agility_platform_cloud_management "><img src="img/CSC_Logo.png" alt="CSC logo" class="img-responsive"></a>
-                        <div class="job-text">
-                                <h2>CSC Inc. | Cloud Platform Engineer</h2>
-                                <h4>November 2014 to May 2015</h4>
-                                <ul>
-                                    <li>Provide support and escalations of customer issues from the professional services organization. Creating solutions for high priority time sensitive issues in the field.</li>
-                                    <li>Coaching various scrum teams and providing guidance for Jira Agile projects. Hosted a remote Jira 101 training session for the global CSC PMO organization.</li>
-                                    <li>Implementation and design of the Hybrid cloud CSC offering integrating the Agility product and cloud services/infrastructure in AWS and in VMware Virtual Cloud Director.</li>
-                                    <li>Configured, tested, and documented (in Confluence) Agility VM templates for windows instances in AWS. Created AMIs for customer usage.</li>
-                                    <li>Engaged in professional services implementations for new customer engagements by designing proof of concepts via remote working sessions and then handing off to the professional services team for production use.</li>
-                                    <li>Executed and documented test scenarios as well as implementing quality processes for internal Kickstart project that streamlines complex and time consuming agility installs using node/angular.js.</li>
-                                </ul>
-                        </div>
-                    </div>
-                    <!-- job 2 -->
-                    <div><a href="http://www.cdkglobal.com/"><img src="img/cdk_logo.jpg" alt="CDK Global logo" class="img-responsive"></a>
-                        <div>
-                            <h2>CDK Global | Build engineering, QA, Atlassian Administrator</h2>
-                            <h4>August 2013 to September 2014</h4>
-                            <ul>
-                                <li>Companywide Atlassian Jira administrator. Resolve user management and workflows for company process and projects. Also manage Artifactory, Crowd, Bamboo and Confluence. Designed JIRA training curriculum for the company.</li>
-                                <li>Architected automated smoke tests via Ruby Selenium Web driver and XSLT transformation to generate HTML run reports. Also set up the Git repo and wrote documentation on the test architecture.</li>
-                                <li>Wrote performance testing plan and wrote Jmeter scripts. Integrated with Blazemeter and trained video team. Handed off to the video testing team for completion.</li>
-                                <li>Completed and presented proof of concept for the development organization by taking a major revenue generating program and streamlining the build and deployment process reducing build and deployment time from over <b>one
-                                    hour</b> per deployment to 16 minutes to push using Bamboo and Tomcat manager.</li>
-                                <li>Monitored/Administered the Amazon AWS message queue for the video project and coordinated with the external client to keep process functioning and video files available for 3rd party clients.</li>
-                                <li>Programmed a command line Auth token generation utility using Ruby. Engineering uses it daily for authentication token generation. Also wrote an object oriented Test API for Authorization REST service using Ruby.</li>
-                                <li>Integrated Sonarqube with Bamboo to all high priority code projects (using Maven plugin). Also trained development on usage and proper analysis of reports.</li>
-                                <li>Architecting deployment solution using Puppet, Bamboo and Artifactory to prepare the IT org for continuous delivery. Working with development to implement Gitflows for our REST based API development projects.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <!-- job 3 -->
-                    <div><a href="http://www.cvent.com"><img src="img/cvent-logo.png" alt="Cvent logo" class="img-responsive"></a>
-                        <div>
-                            <h2>Crowdtorch/Cvent Inc. | Quality and Release Manager</h2>
-                            <h4>January 2013 to July 2013</h4>
-                            <ul>
-                                <li>Worked with and product management to establish an SDLC for product and client side deliveries.</li>
-                                <li>Created automated builds for .NET web application using Atlassian Bamboo and NAnt. Deployed new instances of applications (test, dev) to Amazon EC2/AWS. Completed some Dev ops work with the goal of having a complete cloud based delivery pipelne.</li>
-                                <li>Responsible for production cloud deployments of the customer facing CMS website.</li>
-                                <li>Installed Greenhopper, Confluence, configured Bamboo and integrated the applications with JIRA. Created JIRA workflows and transitions based on the SDLC. Trained the development team on the tools and established processes for quality software builds.</li>
-                                <li>Collaborated with other acquisitions/divisions and establishing company wide processes and quality standards across the enterprise.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <!-- job 4 -->
-                    <div><a href="https://www.crunchbase.com/organization/canwe-studios#/entity"><img src="img/canwe_logo.jpeg" alt="CanWe logo" class="img-responsive"></a>
-                        <div>
-                            <h2>CanWeStudios.com | Quality Manager</h2>
-                            <h4>November 2012 to January 2013</h4>
-                            <ul>
-                                <li>Established agile SDLC process in a mobile testing environment.</li>
-                                <li>JIRA/Greenhopper administrator (set up workflows, mail notifications, customized fields, etc.).</li>
-                                <li>Researched and trained the staff on Testrail and integrated it with JIRA.</li>
-                                <li>Drafted a release procedure for submission to the Apple App store and the Android Market. Responsible for release management duties.</li>
-                                <li>Completed proof of concept for an integrated automated test solution (Monkeytalk and Calaba.sh) for the Android and iOS platforms.</li>
-                                <li>Scrum master on projects during sprints.</li>
-                                <li>Set up process standards and policies in the Confluence Wiki and communicated changes to the team.</li>
-                                <li>Executed and recorded Integration testing on REST API and the mobile application stack. Verified results through an API console and the handset devices.</li>
-                                <li>Manual verification of both Android and iOS platforms. Identify test scenarios for development to automate and establishing coverage by tracing cases back to user stories.</li>
-                                <li>Coordinated with VP of engineering for resourcing strategies leveraging students from UT CS program.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <!-- job 5 -->
-                    <div><a href="http://www.hanger.com/Pages/default.aspx"><img src="img/hanger_logo.jpg" alt="Hanger logo" class="img-responsive"></a>
-                        <div>
-                            <h2>Hanger Inc. | Quality Engineering Manager</h2>
-                            <h4>October 2010 to November 2012</h4>
-                            <ul>
-                                <li>Successfully lead and deployed a $32 million software project acting as the liaison between Hanger and a 3rd party vendor (NextGen) developing EPM/EHR system. This includes project management, testing strategies and coordinating with a third party development organization to insure quality for the end product.</li>
-                                <li>Established and expanded quality around primary EPM application (which processed ~ $1 billion of transactions a year).</li>
-                                <li>Built solid development policies around a flagship product (CARES) which had a problematic release history and experienced multiple rollbacks. Implemented new policies and procedures and pushed into production successfully.</li>
-                                <li>Implemented company wide SDLC policies working with the PMO. Also wrote up SOX controls using GRC with the compliance division.</li>
-                                <li>Managerial duties such as budgeting and QA resource management (project roadmaps, capital expenditure projects vs. operational expenditure projects, forecasting costs, budgeting for staff and headcount).</li>
-                                <li>Implemented various processes and disseminated to the IT group (defect workflows, product versioning, version control policies, etc.).</li>
-                                <li>Rebuilt the Quality engineering organization from the ground up with all new staff.</li>
-                                <li>Established an automation framework implementing technologies that were usable across the enterprise (Ranorex, Watir, N-unit, Resharper).</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <!-- job 6 -->
-                    <div><a href="https://revworldwide.com/"><img src="img/rev-worldwide-logo.png" alt="Mpower logo" class="img-responsive"></a>
-                      <div>
-                          <h2>Mpower Labs Inc. | Senior Engineer and Release Manager</h2>
-                          <h4>September 2009 to September 2010</h4>
-                          <ul>
-                              <li>Established software testing cycles and improvements to the internal processes for project management and development for company projects. Trained and mentored the team on general methodologies and best practices.</li>
-                              <li>Developed an easy remote server log reader using Shoes and Ruby so the non technical personnel had access to server logs when a web application crashed.</li>
-                              <li>Took over the release manager role creating new deployment projects using ANT, Java, Perl and Hudson builder. Also refactored and completely documented the build process.</li>
-                              <li>Wrote Junit integration tests for financial platform.</li>
-                              <li>Inter team support liaison to the mobile division. Coordinate and provide testing assets to the mobile testing team. Created web automated regression tests for various web applications using Ruby/WATIR.</li>
-                              <li>Engineering lead on the Ecuador pilot project. Tested all aspects of the program (mobile, web, Back end DB verification).</li>
-                              <li>Reviewed and approved database scripts before deploying to the production environment.</li>
-                          </ul>
-                      </div>
-                    </div>
-                    <!-- job 7 -->
-                    <div><a href="http://www.vsscorp.com"><img src="img/vss-logo-only.png" alt="Vision logo" class="img-responsive"></a>
-                        <div>
-                            <h2>Vision Security Software | Project Management/Quality consultant</h2>
-                            <h4>March 2009 to September 2009</h4>
-                            <ul>
-                                <li>Migrated the existing codebase from Visual Source safe to Subversion. Created the branching strategy and also trained development on the use of Subversion. Also created versioning nomenclature for all existing software products.</li>
-                                <li>Hired and managed IT and networking team.</li>
-                                <li>Wrote an automated load and performance testing harness using Ruby and trained team on its use.</li>
-                                <li>Working with the president of the company to implement high level policy for the company (support escalation procedures, commercial software audit, software pricing model, additional personnel policies, etc.).</li>
-                                <li>Reviewed architecture of the Vision application stack and proposing redesigns and reworks.</li>
-                                <li>Company contact for the Dell OEM and Enterprise Data storage needs.</li>
-                                <li>Implemented project management portal and trained the various departments on the use and protocols.</li>
-                                <li>Acting manager of customer support division. Hiring staff and creating the training curriculum for installs and customer support troubleshooting (create knowledge base, customer support workflow and escalation procedures).</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <!-- job 8 -->
-                    <div><a href="http://www.vetstreet.com/"><img src="img/vet_street_logo.png" alt="Vet Street logo" class="img-responsive"></a>
-                        <div>
-                            <h2>Vetstreet Inc. | Project Management/QA/Infrastructural consultant</h2>
-                            <h4>December 2008 to March 2009</h4>
-                            <ul>
-                                <li>Conducted job interviews and evaluated resumes to expand the technical organization. Also evaluated automation tools to move forward via conference calls.</li>
-                                <li>Installed and trained the technical organization on project management and ticket tracking system. This includes an integrated defect tracking system with wikis, file repositories, integrated GANT and project calendars, web based SVN viewer and time tracking. Also rolled the product out to customer support and held training sessions and multiple presentations.</li>
-                                <li>Drafted SVN implementation and branching strategy. Also wrote an Intro to Subversion guide for development and trained the leads on branching, merging and tagging.</li>
-                                <li>Worked with IT to create three separate environments (test, dev, and prod). Also helped establish security and document network topology for the environments (SSH from SVN trunk to prod env for code deployments. etc.)</li>
-                                <li>Trained the existing engineering team on automated and web security testing (SQL injection, sniffer tests, etc.). Also training the team on web automation techniques.</li>
-                                <li>Supervised three remote organizations and coordinated a multimillion dollar (web based e-commerce site) project meeting tight deadlines with success despite initially having almost zero visibility into the project initially. Home delivery project I was assigned had run over budget and 3 months over on time. Successfully managed the project and released the first milestone into production.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <!-- job 9 -->
-                    <div><a href="http://www.alchemysystems.com"><img src="img/alchemy_logo.jpg" alt="Alchemy logo" class="img-responsive"></a>
-                        <div>
-                            <h2>Alchemy Systems LP | Director of Quality Assurance</h2>
-                            <h4>March 2006 to March 2008</h4>
-                            <ul>
-                                <li>Led weekly professional growth sessions with the quality organization. With the objective to aggressively grow the skill sets of the team members.</li>
-                                <li>Other duties also included running the internal shipping and inventory department for hardware that ships out to customers. Also created and supervised the media replication and shipping procedures for outbound customer configurations.</li>
-                                <li>Implemented project management web portal which was used as the standard for project scheduling, budget, progress, time tracking and support issues company wide.</li>
-                                <li>Implemented an open source solution providing web based tracking of all test assets and established traceability matrix providing situational awareness and transparency for the organization.</li>
-                                <li>Worked with IT to build a test lab with "ghostable" environments to execute web services performance and load tests using Apache Jmeter.</li>
-                                <li>Work with project management teams to put in an escalation policy for critical issues. Created process for support and policy management. Assisted in implementation of an online support system management tool (issue tracking system).</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <main id="main">
+    <section id="top" class="hero" aria-labelledby="hero-name">
+      <div class="hero-text">
+        <h1 id="hero-name" class="hero-name"><span>Dennis</span> <span>Gyor</span></h1>
+        <p class="hero-role">President &amp; Owner of <a href="https://acoustica.io" rel="noopener">Acoustica</a>.</p>
+        <p class="hero-lede">Engineering leader with more than fifteen years in quality engineering, DevOps and cloud. These days I build products, games and trading tools, often alongside a team of AI agents.</p>
+        <div class="hero-ctas">
+          <a class="btn btn--solid" href="#projects">See my projects</a>
+          <a class="btn btn--line" href="mailto:dennisgyor@gmail.com">Email me</a>
         </div>
       </div>
+      <a class="hero-product" href="https://acoustica.io" rel="noopener" aria-label="Acoustica.io, guitar practice tracker. Visit the site.">
+        <picture>
+          <source srcset="img/acoustica.webp" type="image/webp">
+          <img src="img/acoustica.jpg" width="1000" height="298" alt="" fetchpriority="high">
+        </picture>
+        <span class="hero-product-meta">
+          <span class="hero-product-now">What I'm building now</span>
+          <span class="hero-product-desc">Track practice, learn the fretboard, chords and scales, and earn badges. Free for every guitarist.</span>
+          <span class="hero-product-go">Visit acoustica.io<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </span>
+      </a>
     </section>
-      <a href="https://docs.google.com/document/d/1CD2cYq1DhmMsUVRm8rOwhqSKkwlenkj-4yntBMTeSPg/edit?usp=sharing"><button type="button" class="btn btn-dark center-element" role="button">Download Resume</button></a>
-    <!-- Footer -->
-    <footer class="bg-primary">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-10 col-lg-offset-1 text-center quote">
-                    <a id="to-top" href="#top" class="btn btn-light-circle scrollblock"><i class="fa fa-home fa-2x" aria-hidden="true"></i></a>
-                    <div class="quote">
-                    <h4>Dennis W. Gyor</h4>
-                    <p>Austin, TX</p>
-                    <ul class="list-unstyled">
-                        <li><i class="fa fa-phone fa-fw"></i> (512) 789-0006</li>
-                        <li><i class="fa fa-envelope-o fa-fw"></i> <a href="mailto:dennisgyor@gmail.com">dennisgyor@gmail.com</a>
-                        </li>
-                    </ul>
-                    <br>
-                    <ul class="list-inline">
-                        <li>
-                            <a href="# "><i class="fa fa-facebook fa-fw fa-3x"></i></a>
-                        </li>
-                        <li>
-                            <a href="# "><i class="fa fa-twitter fa-fw fa-3x"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://www.linkedin.com/in/dennis-gyor-0a5aa01?trk=nav_responsive_tab_profile"><i class="fa fa-linkedin-square fa-fw fa-3x "></i></a>
-                        </li>
-                    </ul>
-                    <hr class="small">
-                    <p class="text-muted">Copyright &copy; The Gyor Group LLC. 2020</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <section id="map">
-            <div class="container">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <div>
-                            <!-- insert google map here. -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </footer>
-    <!-- Slick JS javascript files -->
-    <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
-    <script type="text/javascript" src="https://code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
-    <script type="text/javascript" src="slick/slick.min.js"></script>
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.5/ScrollMagic.min.js"></script>
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.5/plugins/debug.addIndicators.min.js"></script>
-</body>
 
+    <section id="projects" class="section" aria-labelledby="projects-h">
+      <div class="section-head">
+        <h2 id="projects-h">Projects</h2>
+        <p>A company I own, four games, and the trading and infrastructure tools I've built along the way.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="products" aria-pressed="false">Products</button>
+        <button type="button" class="chip" data-filter="games" aria-pressed="false">Games</button>
+        <button type="button" class="chip" data-filter="trading" aria-pressed="false">Trading &amp; Finance</button>
+        <button type="button" class="chip" data-filter="tools" aria-pressed="false">Tools</button>
+      </div>
+      <p class="sr-only" id="filter-status" aria-live="polite"></p>
+      <ul class="cards">
+        <li class="card card--products feature" data-kinds="products">
+          <p class="card-kind">Product</p>
+          <h3 class="card-title">Acoustica</h3>
+          <p class="card-body">Guitar practice tracker I run as President &amp; Owner. Log sessions, explore the fretboard, learn chords and scales, set goals and earn badges. Free for every guitarist.</p>
+          <ul class="card-stack" aria-label="Built with"><li>TypeScript</li><li>React</li><li>PWA</li></ul>
+          <a class="card-link" href="https://acoustica.io" rel="noopener">Visit acoustica.io<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="card card--products " data-kinds="products">
+          <p class="card-kind">Product</p>
+          <h3 class="card-title">Vesta Sync</h3>
+          <p class="card-body">Property management platform for short-term rentals: listings, bookings and operations in one place.</p>
+          <ul class="card-stack" aria-label="Built with"><li>Web app</li><li>Cloud</li></ul>
+          <span class="card-private">Private project</span>
+        </li>
+        <li class="card card--games " data-kinds="games">
+          <p class="card-kind">Game</p>
+          <h3 class="card-title">Gridiron Dynasty</h3>
+          <p class="card-body">American football franchise and coaching sim set in a fictional league, the American Gridiron League. Draft, coach and build a dynasty.</p>
+          <ul class="card-stack" aria-label="Built with"><li>Simulation</li><li>Web</li></ul>
+          <span class="card-private">Private project</span>
+        </li>
+        <li class="card card--games " data-kinds="games">
+          <p class="card-kind">Game</p>
+          <h3 class="card-title">D-Roll Baseball</h3>
+          <p class="card-body">Baseball dice game with legendary rosters, built as an Android-first PWA.</p>
+          <ul class="card-stack" aria-label="Built with"><li>TypeScript</li><li>PWA</li></ul>
+          <span class="card-private">Private project</span>
+        </li>
+        <li class="card card--games " data-kinds="games">
+          <p class="card-kind">Game</p>
+          <h3 class="card-title">Baseball Dice</h3>
+          <p class="card-body">3D baseball played with two six-sided dice, rendered in Three.js for Android.</p>
+          <ul class="card-stack" aria-label="Built with"><li>Three.js</li><li>3D</li></ul>
+          <span class="card-private">Private project</span>
+        </li>
+        <li class="card card--games " data-kinds="games">
+          <p class="card-kind">Game</p>
+          <h3 class="card-title">Hook and Cross</h3>
+          <p class="card-body">Real-time, turn-based boxing card game.</p>
+          <ul class="card-stack" aria-label="Built with"><li>TypeScript</li><li>Card game</li></ul>
+          <span class="card-private">Private project</span>
+        </li>
+        <li class="card card--trading " data-kinds="trading">
+          <p class="card-kind">Trading</p>
+          <h3 class="card-title">AI trading bot</h3>
+          <p class="card-body">AI-driven bot that trades through a brokerage API.</p>
+          <ul class="card-stack" aria-label="Built with"><li>Python</li><li>LLMs</li></ul>
+          <span class="card-private">Private project</span>
+        </li>
+        <li class="card card--trading " data-kinds="trading tools">
+          <p class="card-kind">Trading</p>
+          <h3 class="card-title">Pyttrex</h3>
+          <p class="card-body">Command line client in Python for the Bittrex cryptocurrency exchange.</p>
+          <ul class="card-stack" aria-label="Built with"><li>Python</li><li>CLI</li></ul>
+          <a class="card-link" href="https://github.com/dennisgyor/Pyttrex" rel="noopener">Pyttrex on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="card card--trading " data-kinds="trading">
+          <p class="card-kind">Trading</p>
+          <h3 class="card-title">oandapybot</h3>
+          <p class="card-body">Simple Python bot for trading forex on OANDA.</p>
+          <ul class="card-stack" aria-label="Built with"><li>Python</li><li>Forex</li></ul>
+          <a class="card-link" href="https://github.com/dennisgyor/oandapybot" rel="noopener">oandapybot on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="card card--trading " data-kinds="trading">
+          <p class="card-kind">Trading</p>
+          <h3 class="card-title">blockchain_python</h3>
+          <p class="card-body">A blockchain built from scratch in Python to understand the protocol at a deeper level.</p>
+          <ul class="card-stack" aria-label="Built with"><li>Python</li><li>Blockchain</li></ul>
+          <a class="card-link" href="https://github.com/dennisgyor/blockchain_python" rel="noopener">blockchain_python on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="card card--trading " data-kinds="trading tools">
+          <p class="card-kind">Trading</p>
+          <h3 class="card-title">BTCconverter</h3>
+          <p class="card-body">Python CLI that compares currency prices against BTC using forex-python.</p>
+          <ul class="card-stack" aria-label="Built with"><li>Python</li><li>CLI</li></ul>
+          <a class="card-link" href="https://github.com/dennisgyor/BTCconverter" rel="noopener">BTCconverter on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="card card--trading " data-kinds="trading tools">
+          <p class="card-kind">Tool</p>
+          <h3 class="card-title">PT_Ansible</h3>
+          <p class="card-body">Ansible playbook that upgrades ProfitTrailer bot releases on a Raspberry Pi 3.</p>
+          <ul class="card-stack" aria-label="Built with"><li>Ansible</li><li>Raspberry Pi</li></ul>
+          <a class="card-link" href="https://github.com/dennisgyor/PT_Ansible" rel="noopener">PT_Ansible on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="card card--tools " data-kinds="tools">
+          <p class="card-kind">Tool</p>
+          <h3 class="card-title">psifos</h3>
+          <p class="card-body">Blockchain token experiment for secure voting and decision making, in Node.js.</p>
+          <ul class="card-stack" aria-label="Built with"><li>JavaScript</li><li>Node.js</li></ul>
+          <a class="card-link" href="https://github.com/dennisgyor/psifos" rel="noopener">psifos on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="card card--tools " data-kinds="tools">
+          <p class="card-kind">Tool</p>
+          <h3 class="card-title">docker-ghost-template</h3>
+          <p class="card-body">Docker Compose stack for a Ghost blog with Node, an NGINX proxy and a database.</p>
+          <ul class="card-stack" aria-label="Built with"><li>Docker</li><li>NGINX</li></ul>
+          <a class="card-link" href="https://github.com/dennisgyor/docker-ghost-template" rel="noopener">docker-ghost-template on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="card card--tools " data-kinds="tools">
+          <p class="card-kind">Tool</p>
+          <h3 class="card-title">HarmonyTest</h3>
+          <p class="card-body">Lightweight Python Flask app built over the Harmony API.</p>
+          <ul class="card-stack" aria-label="Built with"><li>Python</li><li>Flask</li></ul>
+          <a class="card-link" href="https://github.com/dennisgyor/HarmonyTest" rel="noopener">HarmonyTest on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="card card--tools " data-kinds="tools">
+          <p class="card-kind">Tool</p>
+          <h3 class="card-title">AWS_Lambda</h3>
+          <p class="card-body">Python AWS Lambda take-home assignment.</p>
+          <ul class="card-stack" aria-label="Built with"><li>Python</li><li>AWS Lambda</li></ul>
+          <a class="card-link" href="https://github.com/dennisgyor/AWS_Lambda" rel="noopener">AWS_Lambda on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+        <li class="card card--tools " data-kinds="tools">
+          <p class="card-kind">Tool</p>
+          <h3 class="card-title">VBHC</h3>
+          <p class="card-body">Front-end mockup of a value-based health care application.</p>
+          <ul class="card-stack" aria-label="Built with"><li>HTML</li><li>CSS</li></ul>
+          <a class="card-link" href="https://github.com/dennisgyor/VBHC" rel="noopener">VBHC on GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="skills" class="section section--skills" aria-labelledby="skills-h">
+      <div class="section-head">
+        <h2 id="skills-h">Skill wheels</h2>
+        <p>Each wheel is a self-rating out of ten. Hover, tap or focus a wheel to see where the skill comes from.</p>
+      </div>
+      <div class="wheel-groups" id="wheel-groups"></div>
+      <noscript>
+        <p class="noscript">Skills: Python, JavaScript, TypeScript, Ruby, Bash, React, Three.js, PWAs, AWS, Cloudflare Workers, Flask, Node.js, Azure, AI agents and LLM tooling, game design, trading bots, Linux, CI/CD, Docker, Ansible, test automation, JMeter, engineering leadership, Agile, release management, Atlassian administration.</p>
+      </noscript>
+    </section>
+
+    <section id="about" class="section section--about" aria-labelledby="about-h">
+      <div class="section-head">
+        <h2 id="about-h">How I work</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>I'm a technical leader with more than fifteen years across healthcare, insurance, financial and technology services. My focus has been technical project management, product deployments, cloud solutions and end-to-end quality engineering, and setting the strategy, goals and priorities for technical organizations.</p>
+          <p>I work closely with development and IT to put real quality processes and test architecture in place, and I build teams around a positive, blameless culture. Across many software projects that has meant consistent, measurable gains in quality.</p>
+        </div>
+        <ul class="wins" aria-label="Key achievements">
+          <li>Rebuilt the Cerity engineering organization with a training curriculum, a team hierarchy and documented, standardized operations.</li>
+          <li>Led organization-wide security and microkernel patching for Meltdown/Spectre at IPsoft, and managed global PCI patching.</li>
+          <li>As a consultant at Vision Security, put the process, documentation and org structure in place that helped meet the requirements for its acquisition by Cisco.</li>
+          <li>Wrote <a href="https://github.com/dennisgyor/Pyttrex" rel="noopener">Pyttrex</a>, a Python command line client for the Bittrex cryptocurrency exchange.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="experience" class="section" aria-labelledby="exp-h">
+      <div class="section-head">
+        <h2 id="exp-h">Experience</h2>
+        <p>Engineering, quality and DevOps leadership, most recent first. Open a role for the details.</p>
+      </div>
+      <ol class="timeline">
+        <li class="job">
+          <details open>
+            <summary>
+              <span class="job-dates"><time>Aug 2019</time> – <time>Present</time></span>
+              <span class="job-role">Director of Engineering</span>
+              <span class="job-co">Cerity Inc.</span>
+              <svg class="job-chev" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <ul class="job-points">
+            <li>Responsible for SDETs and developers and driving engineering KPIs and regularly report to the CEO and executive team.</li>
+            <li>Driving technical architecture and directing infrastructure and goals to increase velocity and speed to market with quality and scalability.</li>
+            <li>Refactoring the SDLC and working closely with the PMO to staff projects and company initiatives.</li>
+            <li>Drove test automation architecture using Postman, Python, Saucelabs and Selenium 4.</li>
+            <li>Created JMeter tests and plans. Subsequently handed off to SDETs.</li>
+            <li>Collaborated with technical leadership on Git strategy and currently building out the test and development pipeline for CI/CD deployments (feature flags, ephemeral environments, etc.)</li>
+            <li>Established operational and incident management model and SOPs using Jira Service Desk.</li>
+            <li>Collaborating with outside vendors to establish coordination and promotion of deployments into our infrastructure.</li>
+            <li>Set up organizational structure by implementing lead developers on projects and building out small sprint teams.</li>
+            <li>Introduced enterprise architecture patterns to executive leadership to establish standards and vetting new emerging technologies.</li>
+            </ul>
+          </details>
+        </li>
+        <li class="job">
+          <details>
+            <summary>
+              <span class="job-dates"><time>Jun 2018</time> – <time>Jul 2019</time></span>
+              <span class="job-role">Quality Assurance Manager</span>
+              <span class="job-co">PostUp Inc.</span>
+              <svg class="job-chev" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <ul class="job-points">
+            <li>Built and manage team of offshore contractors in Brazil (automated and manual engineers).</li>
+            <li>Collaborate with product stakeholders and development on establishing requirements (backlog grooming, UI/UX design, notifying customer base with notifications on product changes).</li>
+            <li>Created Release notes and notification system in Confluence. Also author customer facing release notes for company and customer base for each sprint.</li>
+            <li>Established the SDLC and bitbucket (git) branching, release and deployment model.</li>
+            <li>Architected the automated tests (Python, Requests, Selenium, Allure, Jenkins).</li>
+            <li>Automated SOAP UI regression tests with Jenkins and Docker.</li>
+            <li>Jira administration (workflows, sprint management, plugin integration).</li>
+            <li>Advised on infrastructure monitoring solutions and operations standards and SLAs.</li>
+            <li>Manage and execute the production deployments after every sprint.</li>
+            <li>Operations and linux support. Stakeholder in daily operations meeting.</li>
+            <li>Established Confluence space documenting all major initiatives and architecture.</li>
+            </ul>
+          </details>
+        </li>
+        <li class="job">
+          <details>
+            <summary>
+              <span class="job-dates"><time>Jun 2015</time> – <time>May 2018</time></span>
+              <span class="job-role">PaaS / DevOps Manager</span>
+              <span class="job-co">IPsoft Inc.</span>
+              <svg class="job-chev" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <ul class="job-points">
+            <li>Led organization wide security and micro kernel patching for Meltdown/Spectre patching using Foreman/Katello. Also working with company stakeholders to establish monthly PCI patching schedules.</li>
+            <li>Lead and coordinate a global team of engineers focused on collaborating with management in the NY office on implementing organizational structure to increase efficiency (tier system/career pathing, monthly knowledge sharing sessions, redundancy coverage plans for critical clients).</li>
+            <li>Responsible for keeping production environments up and running while monitoring Nagios alerts and coordinating with the various application and client teams (DBAs, Technical Execs, Networking, Application, multiple service teams).</li>
+            <li>Troubleshooting platform issues which includes the ability to understand and use the following technologies (Java, RPM, Puppet, Bash, SSH, Message queues (Active MQ), Cassandra, Apache, Tomcat, MySQL, networking, OpenVPN, AWS).</li>
+            <li>Architected automated smoke tests via Ruby Selenium Web driver and XSLT transformation to generate HTML run reports. Also set up the Git repo and wrote documentation on the test architecture.</li>
+            <li>Take lead on triage conference bridges with external customers during outages/maintenances.</li>
+            <li>Internal support contact for all Atlassian issues and escalations (Confluence and Jira).</li>
+            <li>Collaborated with global managers by documenting and designing the L1-L3 system for platform engineers worldwide and also established guidelines and prerequisites for moving into those positions.</li>
+            <li>Hands on implementation of creations of CIs and adding them to the CMDB and deploying monitoring for various clients and internal infrastructure.</li>
+            <li>Created the defect submission process and guidelines for platform issues. Collaborate with development to prioritize defect commits and deployments for customers in production.</li>
+            <li>Take escalations and mentor junior team members on best practices and platform operation.</li>
+            <li>Designed failover solution for monitoring nodes using Azure and traffic manager.</li>
+            </ul>
+          </details>
+        </li>
+        <li class="job">
+          <details>
+            <summary>
+              <span class="job-dates"><time>Nov 2014</time> – <time>May 2015</time></span>
+              <span class="job-role">Cloud Platform Engineer</span>
+              <span class="job-co">CSC Inc.</span>
+              <svg class="job-chev" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <ul class="job-points">
+            <li>Provide support and escalations of customer issues from the professional services organization. Creating solutions for high priority time sensitive issues in the field.</li>
+            <li>Coaching various scrum teams and providing guidance for Jira Agile projects. Hosted a remote Jira 101 training session for the global CSC PMO organization.</li>
+            <li>Implementation and design of the Hybrid cloud CSC offering integrating the Agility product and cloud services/infrastructure in AWS and in VMware Virtual Cloud Director.</li>
+            <li>Configured, tested, and documented (in Confluence) Agility VM templates for windows instances in AWS. Created AMIs for customer usage.</li>
+            <li>Engaged in professional services implementations for new customer engagements by designing proof of concepts via remote working sessions and then handing off to the professional services team for production use.</li>
+            <li>Executed and documented test scenarios as well as implementing quality processes for internal Kickstart project that streamlines complex and time consuming agility installs using node/angular.js.</li>
+            </ul>
+          </details>
+        </li>
+        <li class="job">
+          <details>
+            <summary>
+              <span class="job-dates"><time>Aug 2013</time> – <time>Sep 2014</time></span>
+              <span class="job-role">Build engineering, QA, Atlassian Administrator</span>
+              <span class="job-co">CDK Global</span>
+              <svg class="job-chev" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <ul class="job-points">
+            <li>Companywide Atlassian Jira administrator. Resolve user management and workflows for company process and projects. Also manage Artifactory, Crowd, Bamboo and Confluence. Designed JIRA training curriculum for the company.</li>
+            <li>Architected automated smoke tests via Ruby Selenium Web driver and XSLT transformation to generate HTML run reports. Also set up the Git repo and wrote documentation on the test architecture.</li>
+            <li>Wrote performance testing plan and wrote JMeter scripts. Integrated with Blazemeter and trained video team. Handed off to the video testing team for completion.</li>
+            <li>Completed and presented proof of concept for the development organization by taking a major revenue generating program and streamlining the build and deployment process reducing build and deployment time from over one hour per deployment to 16 minutes to push using Bamboo and Tomcat manager.</li>
+            <li>Monitored/Administered the Amazon AWS message queue for the video project and coordinated with the external client to keep process functioning and video files available for 3rd party clients.</li>
+            <li>Programmed a command line Auth token generation utility using Ruby. Engineering uses it daily for authentication token generation. Also wrote an object oriented Test API for Authorization REST service using Ruby.</li>
+            <li>Integrated Sonarqube with Bamboo to all high priority code projects (using Maven plugin). Also trained development on usage and proper analysis of reports.</li>
+            <li>Architecting deployment solution using Puppet, Bamboo and Artifactory to prepare the IT org for continuous delivery. Working with development to implement Gitflows for our REST based API development projects.</li>
+            </ul>
+          </details>
+        </li>
+        <li class="job">
+          <details>
+            <summary>
+              <span class="job-dates"><time>Jan 2013</time> – <time>Jul 2013</time></span>
+              <span class="job-role">Quality and Release Manager</span>
+              <span class="job-co">Crowdtorch/Cvent Inc.</span>
+              <svg class="job-chev" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <ul class="job-points">
+            <li>Worked with and product management to establish an SDLC for product and client side deliveries.</li>
+            <li>Created automated builds for .NET web application using Atlassian Bamboo and NAnt. Deployed new instances of applications (test, dev) to Amazon EC2/AWS. Completed some Dev ops work with the goal of having a complete cloud based delivery pipeline.</li>
+            <li>Responsible for production cloud deployments of the customer facing CMS website.</li>
+            <li>Installed Greenhopper, Confluence, configured Bamboo and integrated the applications with JIRA. Created JIRA workflows and transitions based on the SDLC. Trained the development team on the tools and established processes for quality software builds.</li>
+            <li>Collaborated with other acquisitions/divisions and establishing company wide processes and quality standards across the enterprise.</li>
+            </ul>
+          </details>
+        </li>
+        <li class="job">
+          <details>
+            <summary>
+              <span class="job-dates"><time>Nov 2012</time> – <time>Jan 2013</time></span>
+              <span class="job-role">Quality Manager</span>
+              <span class="job-co">CanWeStudios.com</span>
+              <svg class="job-chev" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <ul class="job-points">
+            <li>Established agile SDLC process in a mobile testing environment.</li>
+            <li>JIRA/Greenhopper administrator (set up workflows, mail notifications, customized fields, etc.).</li>
+            <li>Researched and trained the staff on Testrail and integrated it with JIRA.</li>
+            <li>Drafted a release procedure for submission to the Apple App store and the Android Market. Responsible for release management duties.</li>
+            <li>Completed proof of concept for an integrated automated test solution (Monkeytalk and Calaba.sh) for the Android and iOS platforms.</li>
+            <li>Scrum master on projects during sprints.</li>
+            <li>Set up process standards and policies in the Confluence Wiki and communicated changes to the team.</li>
+            <li>Executed and recorded Integration testing on REST API and the mobile application stack. Verified results through an API console and the handset devices.</li>
+            <li>Manual verification of both Android and iOS platforms. Identify test scenarios for development to automate and establishing coverage by tracing cases back to user stories.</li>
+            <li>Coordinated with VP of engineering for resourcing strategies leveraging students from UT CS program.</li>
+            </ul>
+          </details>
+        </li>
+        <li class="job">
+          <details>
+            <summary>
+              <span class="job-dates"><time>Oct 2010</time> – <time>Nov 2012</time></span>
+              <span class="job-role">Quality Engineering Manager</span>
+              <span class="job-co">Hanger Inc.</span>
+              <svg class="job-chev" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <ul class="job-points">
+            <li>Successfully lead and deployed a $32 million software project acting as the liaison between Hanger and a 3rd party vendor (NextGen) developing EPM/EHR system. This includes project management, testing strategies and coordinating with a third party development organization to insure quality for the end product.</li>
+            <li>Established and expanded quality around primary EPM application (which processed ~ $1 billion of transactions a year).</li>
+            <li>Built solid development policies around a flagship product (CARES) which had a problematic release history and experienced multiple rollbacks. Implemented new policies and procedures and pushed into production successfully.</li>
+            <li>Implemented company wide SDLC policies working with the PMO. Also wrote up SOX controls using GRC with the compliance division.</li>
+            <li>Managerial duties such as budgeting and QA resource management (project roadmaps, capital expenditure projects vs. operational expenditure projects, forecasting costs, budgeting for staff and headcount).</li>
+            <li>Implemented various processes and disseminated to the IT group (defect workflows, product versioning, version control policies, etc.).</li>
+            <li>Rebuilt the Quality engineering organization from the ground up with all new staff.</li>
+            <li>Established an automation framework implementing technologies that were usable across the enterprise (Ranorex, Watir, N-unit, Resharper).</li>
+            </ul>
+          </details>
+        </li>
+        <li class="job">
+          <details>
+            <summary>
+              <span class="job-dates"><time>Sep 2009</time> – <time>Sep 2010</time></span>
+              <span class="job-role">Senior Engineer and Release Manager</span>
+              <span class="job-co">Mpower Labs Inc.</span>
+              <svg class="job-chev" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <ul class="job-points">
+            <li>Established software testing cycles and improvements to the internal processes for project management and development for company projects. Trained and mentored the team on general methodologies and best practices.</li>
+            <li>Developed an easy remote server log reader using Shoes and Ruby so the non technical personnel had access to server logs when a web application crashed.</li>
+            <li>Took over the release manager role creating new deployment projects using ANT, Java, Perl and Hudson builder. Also refactored and completely documented the build process.</li>
+            <li>Wrote Junit integration tests for financial platform.</li>
+            <li>Inter team support liaison to the mobile division. Coordinate and provide testing assets to the mobile testing team. Created web automated regression tests for various web applications using Ruby/WATIR.</li>
+            <li>Engineering lead on the Ecuador pilot project. Tested all aspects of the program (mobile, web, Back end DB verification).</li>
+            <li>Reviewed and approved database scripts before deploying to the production environment.</li>
+            </ul>
+          </details>
+        </li>
+        <li class="job">
+          <details>
+            <summary>
+              <span class="job-dates"><time>Mar 2009</time> – <time>Sep 2009</time></span>
+              <span class="job-role">Project Management/Quality consultant</span>
+              <span class="job-co">Vision Security Software</span>
+              <svg class="job-chev" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <ul class="job-points">
+            <li>Migrated the existing codebase from Visual Source safe to Subversion. Created the branching strategy and also trained development on the use of Subversion. Also created versioning nomenclature for all existing software products.</li>
+            <li>Hired and managed IT and networking team.</li>
+            <li>Wrote an automated load and performance testing harness using Ruby and trained team on its use.</li>
+            <li>Working with the president of the company to implement high level policy for the company (support escalation procedures, commercial software audit, software pricing model, additional personnel policies, etc.).</li>
+            <li>Reviewed architecture of the Vision application stack and proposing redesigns and reworks.</li>
+            <li>Company contact for the Dell OEM and Enterprise Data storage needs.</li>
+            <li>Implemented project management portal and trained the various departments on the use and protocols.</li>
+            <li>Acting manager of customer support division. Hiring staff and creating the training curriculum for installs and customer support troubleshooting (create knowledge base, customer support workflow and escalation procedures).</li>
+            </ul>
+          </details>
+        </li>
+        <li class="job">
+          <details>
+            <summary>
+              <span class="job-dates"><time>Dec 2008</time> – <time>Mar 2009</time></span>
+              <span class="job-role">Project Management/QA/Infrastructural consultant</span>
+              <span class="job-co">Vetstreet Inc.</span>
+              <svg class="job-chev" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <ul class="job-points">
+            <li>Conducted job interviews and evaluated resumes to expand the technical organization. Also evaluated automation tools to move forward via conference calls.</li>
+            <li>Installed and trained the technical organization on project management and ticket tracking system. This includes an integrated defect tracking system with wikis, file repositories, integrated Gantt and project calendars, web based SVN viewer and time tracking. Also rolled the product out to customer support and held training sessions and multiple presentations.</li>
+            <li>Drafted SVN implementation and branching strategy. Also wrote an Intro to Subversion guide for development and trained the leads on branching, merging and tagging.</li>
+            <li>Worked with IT to create three separate environments (test, dev, and prod). Also helped establish security and document network topology for the environments (SSH from SVN trunk to prod env for code deployments. etc.)</li>
+            <li>Trained the existing engineering team on automated and web security testing (SQL injection, sniffer tests, etc.). Also training the team on web automation techniques.</li>
+            <li>Supervised three remote organizations and coordinated a multimillion dollar (web based e-commerce site) project meeting tight deadlines with success despite initially having almost zero visibility into the project initially. Home delivery project I was assigned had run over budget and 3 months over on time. Successfully managed the project and released the first milestone into production.</li>
+            </ul>
+          </details>
+        </li>
+        <li class="job">
+          <details>
+            <summary>
+              <span class="job-dates"><time>Mar 2006</time> – <time>Mar 2008</time></span>
+              <span class="job-role">Director of Quality Assurance</span>
+              <span class="job-co">Alchemy Systems LP</span>
+              <svg class="job-chev" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <ul class="job-points">
+            <li>Led weekly professional growth sessions with the quality organization. With the objective to aggressively grow the skill sets of the team members.</li>
+            <li>Other duties also included running the internal shipping and inventory department for hardware that ships out to customers. Also created and supervised the media replication and shipping procedures for outbound customer configurations.</li>
+            <li>Implemented project management web portal which was used as the standard for project scheduling, budget, progress, time tracking and support issues company wide.</li>
+            <li>Implemented an open source solution providing web based tracking of all test assets and established traceability matrix providing situational awareness and transparency for the organization.</li>
+            <li>Worked with IT to build a test lab with &quot;ghostable&quot; environments to execute web services performance and load tests using Apache JMeter.</li>
+            <li>Work with project management teams to put in an escalation policy for critical issues. Created process for support and policy management. Assisted in implementation of an online support system management tool (issue tracking system).</li>
+            </ul>
+          </details>
+        </li>
+      </ol>
+      <p class="resume-dl"><a class="btn btn--line" href="https://docs.google.com/document/d/1CD2cYq1DhmMsUVRm8rOwhqSKkwlenkj-4yntBMTeSPg/edit?usp=sharing" rel="noopener">Open the full resume (Google Doc)</a></p>
+    </section>
+  </main>
+
+  <footer id="contact" class="footer" aria-labelledby="contact-h">
+    <div class="footer-in">
+      <h2 id="contact-h" class="footer-h">Let's talk.</h2>
+      <p class="footer-sub">References are available on request.</p>
+      <ul class="contact">
+        <li><a href="mailto:dennisgyor@gmail.com">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 6h18v12H3zM3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>dennisgyor@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/dennis-gyor-0a5aa01" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.93 1.3-1.93 2.64V21h-4z"/></svg>LinkedIn</a></li>
+        <li><a href="https://github.com/dennisgyor" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 015 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>GitHub</a></li>
+      </ul>
+      <p class="footer-fine">© <span id="year">2026</span> Dennis W. Gyor</p>
+    </div>
+  </footer>
+</body>
 </html>
